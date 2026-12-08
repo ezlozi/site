@@ -1,0 +1,17 @@
+{
+  "name": "redline-cs",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "passport": "^0.7.0",
+    "passport-steam": "^1.0.18"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

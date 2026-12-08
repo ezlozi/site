@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS-BLAZE — сервер CS2</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#111113;--panel2:#18181b;--line:#232327;--text:#f3f3f4;--mute:#8a8a93;--or:#b8f36b;--or2:#d3ff9e;--ink:#10170a;--red:#ff6b6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.h{font-weight:700;letter-spacing:-.01em}.fire{color:var(--or)}.mu{color:var(--mute)}
+.tb{position:sticky;top:0;z-index:8;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tbi{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.logo img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.sb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--mute);border:1px solid var(--line);text-decoration:none}
+.sb:hover{color:var(--or);border-color:var(--or)}
+.sb svg{width:18px;height:18px}
+.chip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--mute);font-size:14px}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:6px}
+.chip b{color:var(--text);font-weight:600}
+.sep{width:1px;height:16px;background:var(--line)}
+.tn{display:flex;gap:4px;margin-left:8px}
+.tn a{padding:8px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap}
+.tn a:hover{color:var(--text);background:var(--panel2)}
+.tn a.on{color:var(--or);background:var(--panel2)}
+.tr{margin-left:auto;display:flex;align-items:center;gap:12px}
+#auth{display:flex;align-items:center;gap:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 10px}
+.btn{border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.sm{padding:9px 14px;font-size:14px}
+.play,.lime{background:var(--or);color:var(--ink)}
+.play:hover,.lime:hover{background:var(--or2)}
+.ip{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.ip:hover{box-shadow:inset 0 0 0 1px var(--or)}
+.steam{display:flex;align-items:center;gap:9px;background:#171d27;border:1px solid #2c3a52;color:#fff;padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.steam:hover{background:#1f2836}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.bal{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px}
+.bal small{display:block;color:var(--mute);font-size:10px;line-height:1.1;text-transform:uppercase;letter-spacing:.05em}
+.bal b{font-size:15px;line-height:1.2}
+.plus{width:30px;height:30px;border:0;border-radius:8px;background:var(--or);color:var(--ink);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.plus:hover{background:var(--or2)}
+.acc{position:relative}
+.avb{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--mute);cursor:pointer}
+.avb:hover,.avb[aria-expanded="true"]{color:var(--text)}
+.av36,.av44,.av64{object-fit:cover;background:var(--panel2);display:block}
+.av36{width:38px;height:38px;border-radius:50%}.av44{width:46px;height:46px;border-radius:50%}
+.av64{width:68px;height:68px;border-radius:16px;border:3px solid var(--panel)}
+.noimg{display:grid;place-items:center;color:var(--or);font-weight:700;font-size:20px}
+.dd{position:absolute;right:0;top:calc(100% + 12px);width:min(290px,88vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;z-index:12;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dd.open{display:block}
+.who{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.who b{font-weight:700}
+.lk{color:var(--or);font-size:13px;text-decoration:none}.lk:hover{text-decoration:underline}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;margin-top:8px;border:0;border-radius:10px;background:var(--panel2);color:var(--text);text-decoration:none;font:inherit;font-weight:500;text-align:left;cursor:pointer}
+.mi:hover{box-shadow:inset 0 0 0 1px var(--or)}
+.mi.vip{background:rgba(184,243,107,.12);color:var(--or);font-weight:700}
+.dd hr{border:0;border-top:1px solid var(--line);margin:14px 0 6px}
+.lang{position:relative}
+.lb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);cursor:pointer;padding:0}
+.lb:hover,.lb[aria-expanded="true"]{border-color:var(--or)}
+.fl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-style:normal}
+.fl-ru{background:#243350}
+.fl-uk{background:linear-gradient(#0057b7 50%,#ffd700 50%)}
+.fl-en{background:linear-gradient(#3c3b6e,#3c3b6e) 0 0/55% 55% no-repeat,repeating-linear-gradient(#b22234 0 2.5px,#fff 2.5px 5px)}
+.fl-pl{background:linear-gradient(#fff 50%,#dc143c 50%)}
+.lp{position:absolute;right:0;top:calc(100% + 12px);width:250px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:none;z-index:12;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lp.open{display:block}
+.lt{margin:0 0 8px;color:var(--mute);font-size:13px}.lt~.lt{margin-top:16px}
+.lo{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin-top:6px;border:0;border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;font-weight:500;text-align:left;cursor:pointer}
+button.lo:hover{box-shadow:inset 0 0 0 1px var(--or)}
+.lo.cur{margin:0;box-shadow:inset 3px 0 0 var(--or)}
+.hg{display:grid;grid-template-columns:270px minmax(0,1fr) 280px;gap:22px;align-items:start}
+.cd{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:18px;overflow:hidden}
+.ch{padding:18px 22px;border-bottom:1px solid var(--line);font-weight:600;font-size:18px}
+.cb{padding:14px 22px;min-height:118px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mute);text-align:center;padding:14px 0;font-size:14px;min-height:90px}
+.empty svg{width:34px;height:34px;opacity:.7}
+.cu{display:flex;align-items:center;gap:12px;padding:8px 0}
+.cu b{display:block;font-weight:600}.cu small{color:var(--mute)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}
+.sh h2{margin:0 0 8px;font-size:28px}
+.lv{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,132,.12);color:#3ddc84;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;margin-right:10px}
+.lv i{width:6px;height:6px;border-radius:50%;background:#3ddc84}
+.sh .sub{color:var(--mute);font-size:14px}
+.tt{text-align:right}.tt small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.tt b{font-size:30px;font-weight:700}.tt span{color:var(--mute)}
+.srow{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(100deg,#141416 40%,#1c1d1a);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.srow:hover{border-color:var(--or)}
+.ring{width:38px;height:38px;border-radius:50%;border:2px solid #2c2c31;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.sn{flex:1;min-width:0}.sn b{display:block;font-size:17px}.sn small{color:var(--mute);font-size:13px}
+.pill{background:#26262b;border-radius:20px;padding:6px 14px;font-weight:600;font-size:14px}
+.go{background:var(--or);color:var(--ink);border-radius:10px;padding:8px 16px;font-weight:700;font-size:14px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pbn{height:96px;position:relative;background:linear-gradient(135deg,#1d2b22,#0f1512 60%,#1b241c)}
+.role{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px}
+.pbd{padding:0 22px 20px}
+.pav{position:relative;z-index:1;margin-top:-34px;margin-bottom:12px;width:68px}
+.pav .noimg{background:var(--panel2);border:3px solid var(--panel);width:68px;height:68px;border-radius:16px;font-size:30px}
+.pbd h3{margin:0;font-size:22px}
+.on2{margin:2px 0 14px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
+.on2 i{width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.pbal{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.pbal small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.pbal b{font-size:22px}
+.pm{display:flex;align-items:center;gap:12px;padding:11px 4px;color:var(--text);text-decoration:none;font:inherit;border:0;background:none;width:100%;text-align:left;cursor:pointer;border-radius:8px}
+.pm:hover{color:var(--or)}.pm.out{color:var(--red)}
+footer{border-top:1px solid var(--line);margin-top:40px}
+.fi{max-width:1180px;margin:0 auto;padding:34px 24px;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+.fi h4{margin:0 0 12px;font-size:16px;font-weight:600}
+.socs{display:flex;gap:10px}
+.fi nav{display:flex;flex-direction:column;gap:8px}
+.fi nav a{color:var(--mute);text-decoration:none;font-size:14px}.fi nav a:hover{color:var(--or)}
+.cp{max-width:1180px;margin:0 auto;padding:0 24px 28px;color:var(--mute);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.view[hidden]{display:none}
+.vh{margin:0 0 20px}.vh h2{margin:0 0 4px;font-size:32px}.vh p{margin:0;color:var(--mute)}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.it{display:flex;flex-direction:column;gap:12px}
+.it h3{margin:0;font-size:21px}.it p{margin:0;color:var(--mute);flex:1}
+.it ul{margin:0;padding-left:18px;color:var(--mute);line-height:1.8;flex:1}
+.pr{font-weight:700;font-size:28px}.pr small{font-weight:400;font-size:13px;color:var(--mute)}
+.it.hot{border-color:var(--or)}
+.q{width:100%;max-width:340px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;margin-bottom:16px}
+.q:focus{outline:2px solid var(--or);border-color:var(--or)}
+.tw{overflow-x:auto;padding:8px 14px}
+.tbl{width:100%;border-collapse:collapse;min-width:520px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 12px;border-bottom:1px solid #1a1a1d}
+.tbl tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;background:#321a1a;color:#ff8a7a;font-size:12px;font-weight:500}
+.rl{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.rl summary{cursor:pointer;padding:18px 22px;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.rl summary::after{content:"+";color:var(--or);font-size:24px;line-height:1}
+.rl[open] summary::after{content:"−"}
+.rl ol{margin:0;padding:0 22px 18px 44px;color:var(--mute);line-height:1.7}.rl li{margin-bottom:6px}
+.prof{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.prof .av44{width:88px;height:88px;border-radius:20px;font-size:40px}
+.prof h3{margin:0 0 4px;font-size:28px}.prof p{margin:0 0 12px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.st small{color:var(--mute);display:block;font-size:13px}.st b{font-size:24px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.ov.show{display:flex}
+.md{position:relative;width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;max-height:92vh;overflow:auto}
+.md .x{position:absolute;right:14px;top:10px;border:0;background:none;color:var(--mute);font-size:28px;cursor:pointer}
+.md .x:hover{color:var(--text)}
+.mh{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.mh img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.mh h3{margin:0;font-size:26px}
+.live{display:inline-flex;align-items:center;gap:8px;color:#3ddc84;font-weight:500;font-size:14px}
+.live.off{color:var(--red)}.live.off i{background:var(--red);animation:none}
+.srow.off .ring{opacity:.5}.pg{color:#3ddc84}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%,100%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);color:var(--mute)}
+.kv b{color:var(--text);text-align:right;font-weight:500}
+.mbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:2px 0 12px}
+.mbar i{display:block;height:100%;background:var(--or)}
+.ipbox{display:flex;gap:8px;margin:6px 0 10px}
+.ipbox code{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--or);font-weight:700;overflow:auto;white-space:nowrap}
+.ipbox button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:0 16px;font:inherit;cursor:pointer}
+.ipbox button:hover{border-color:var(--or)}
+.md .btn{width:100%;margin-top:6px}
+.hint{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:center}
+.gl{width:60px;height:60px;border-radius:14px;object-fit:cover;margin-bottom:16px;display:block}
+.gtask{margin:0 0 12px;font-size:18px}.gtask b{font-size:24px}
+.wp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wb{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 10px;color:var(--text);cursor:pointer}
+.wb svg{display:block;width:100%;height:auto}.wb:hover{border-color:var(--or);color:var(--or)}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 0;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.amt:hover,.amt.on{border-color:var(--or);color:var(--or)}
+.ck{position:fixed;z-index:15;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 40px));background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:none}
+.ck.show{display:block}.ck p{margin:0 0 14px;font-size:14px}.ck .btn{padding:10px 18px;font-size:14px}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--or);padding:12px 18px;border-radius:12px;display:none;max-width:90vw}
+.toast.show{display:block}
+#shield{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;transition:opacity .4s;background:var(--bg)}
+#shield.hide{opacity:0;pointer-events:none}
+#shield img{width:76px;height:76px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+#shield h2{margin:0;font-size:30px}#shield p{margin:0;color:var(--mute);max-width:380px}
+#shield small{color:var(--mute);margin-top:18px;font-size:12px}
+.sbar{width:min(320px,80vw);height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.sbar i{display:block;height:100%;width:0;background:var(--or);transition:width .25s}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media(max-width:1000px){.hg{grid-template-columns:1fr}.hc{order:1}.hr{order:2}.hl{order:3}}
+@media(max-width:900px){.tn{order:5;width:100%;margin:0;overflow-x:auto}.chip{display:none}}
+@media(max-width:640px){.wrap{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.bal small{display:none}.logo span{display:none}.srow .pill{display:none}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}#shield{transition:none}}
+</style>
+</head>
+<body>
+<div id="shield" role="status" aria-live="polite">
+  <img src="logo.png" alt="">
+  <h2 class="h">Проверка соединения</h2>
+  <p id="sm">Защита от DDoS проверяет ваш браузер. Это займёт пару секунд.</p>
+  <div class="sbar"><i id="sb"></i></div>
+  <button class="btn play" id="sr" hidden>Повторить</button>
+  <small>ID проверки: <span id="sid"></span></small>
+</div>
+<script>try{if(Date.now()-Number(localStorage.getItem("sh"))<6048e5)document.getElementById("shield").style.display="none"}catch(e){}</script>
+<header class="tb"><div class="tbi">
+  <a class="logo" href="#home"><img src="logo.png" alt="CS-BLAZE"><span>CS-BLAZE</span></a>
+  <a class="sb" href="https://t.me/cs_blaze" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.5 10.8l6.2 2.3 2.3 6.4 3.3-4.4 5.1 3.8z"/></svg></a>
+  <a class="sb" href="https://discord.gg/ZXDCPrT4SK" title="Discord" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 6c2-1 4-1.5 7-1.5S17 5 19 6l1.5 11c-2 1.5-4 2.3-8.5 2.3S5.5 18.5 3.5 17z"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/></svg></a>
+  <div class="chip"><span><i></i><b id="onl">0</b></span><span class="sep"></span><span id="srvc">1/1</span></div>
+  <nav class="tn"><a href="#stats" data-v="stats">Статистика</a><a href="#shop" data-v="shop">Магазин</a><a href="#perks" data-v="perks">Привилегии</a><a href="#bans" data-v="bans">Баны</a><a href="#rules" data-v="rules">Правила</a></nav>
+  <div class="tr">
+    <div class="lang">
+      <button class="lb" id="lb" aria-haspopup="true" aria-expanded="false" aria-label="Язык"><span id="lf"></span></button>
+      <div class="lp" id="lp" role="menu">
+        <p class="lt">Выбранный язык</p><div id="lc"></div>
+        <p class="lt">Выберите нужный</p><div id="ll"></div>
+      </div>
+    </div>
+    <div id="auth"></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="view" id="v-home">
+    <div class="hg">
+      <div class="hl">
+        <section class="cd"><div class="ch">Игроки за сегодня</div><div class="cb" id="cm-today"></div></section>
+        <section class="cd"><div class="ch">Новые игроки</div><div class="cb" id="cm-new"></div></section>
+        <section class="cd"><div class="ch">Топ доноры</div><div class="cb" id="cm-don"></div></section>
+      </div>
+      <section class="hc">
+        <div class="sh">
+          <div><h2 class="h">Наши серверы</h2><span class="lv"><i></i>LIVE</span><span class="sub" id="scn"></span></div>
+          <div class="tt"><small>Всего игроков</small><b id="tot">0</b> <span id="tmax"></span></div>
+        </div>
+        <div id="srvs"></div>
+      </section>
+      <aside class="hr"><div class="pcard" id="pc"></div></aside>
+    </div>
+  </div>
+  <div class="view" id="v-shop" hidden></div>
+  <div class="view" id="v-perks" hidden></div>
+  <div class="view" id="v-stats" hidden></div>
+  <div class="view" id="v-bans" hidden></div>
+  <div class="view" id="v-rules" hidden></div>
+  <div class="view" id="v-profile" hidden></div>
+  <div class="view" id="v-inventory" hidden></div>
+  <div class="view" id="v-bonus" hidden></div>
+  <div class="view" id="v-privacy" hidden></div>
+
+</main>
+<footer>
+  <div class="fi">
+    <div><a class="logo" href="#home" style="margin-bottom:16px"><img src="logo.png" alt="CS-BLAZE"><span>CS-BLAZE</span></a>
+      <h4>Наши социальные сети</h4>
+      <div class="socs"><a class="sb" href="https://t.me/cs_blaze" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.5 10.8l6.2 2.3 2.3 6.4 3.3-4.4 5.1 3.8z"/></svg></a><a class="sb" href="https://discord.gg/ZXDCPrT4SK" title="Discord" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 6c2-1 4-1.5 7-1.5S17 5 19 6l1.5 11c-2 1.5-4 2.3-8.5 2.3S5.5 18.5 3.5 17z"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/></svg></a></div></div>
+    <nav><a href="#rules">Правила</a><a href="#privacy">Конфиденциальность</a><a href="#">Контакты</a><a href="#">FAQ</a><a href="#">Поддержка</a></nav>
+  </div>
+  <div class="cp">© 2026 CS-BLAZE · Проект не связан с Valve</div>
+</footer>
+<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <button class="x" id="mx" aria-label="Закрыть">×</button>
+  <div id="mb"></div>
+</div></div>
+<div class="ov" id="gate"><div class="md" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <img class="gl" src="logo.png" alt="">
+  <h3 class="h" id="gt" style="font-size:28px;margin:0 0 6px">Проверка безопасности</h3>
+  <p class="hint" style="text-align:left;margin:0 0 14px">Выберите правильное оружие, чтобы продолжить.</p>
+  <p class="gtask">Нажмите на: <b class="h fire" id="gq"></b></p>
+  <div class="wp" id="wp"></div>
+  <input id="gh" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+  <p class="hint" id="ge" style="color:#ff8a7a;min-height:18px;margin:12px 0 0"></p>
+</div></div>
+<div class="ck" id="ck" role="dialog" aria-label="Cookie">
+  <p>Мы используем cookie, чтобы работал вход через Steam и сайт не ломался. Без них вход невозможен. <a class="lk" href="#privacy">Конфиденциальность</a></p>
+  <div class="acts"><button class="btn play" id="ck-y">Принять</button><button class="btn ip" id="ck-n">Только необходимые</button></div>
+</div>
+<div class="ov" id="tp"><div class="md" role="dialog" aria-modal="true" aria-labelledby="tpt">
+  <button class="x" id="tpx" aria-label="Закрыть">×</button>
+  <div>
+    <h3 class="h" id="tpt" style="font-size:28px;margin:0 0 6px">Пополнение баланса</h3>
+    <p class="hint" style="text-align:left;margin:0 0 14px">Выберите сумму или введите свою.</p>
+    <div class="amts" id="amts"></div>
+    <input class="q" id="tpa" type="number" min="10" max="10000" step="1" inputmode="numeric" placeholder="Своя сумма" aria-label="Своя сумма" style="max-width:none;margin:12px 0">
+    <p class="hint" id="tpd" style="text-align:left;margin:0 0 6px">Демо-режим: деньги не списываются.</p>
+    <p class="hint" id="tpe" style="color:#ff8a7a;text-align:left;min-height:18px;margin:0 0 6px"></p>
+    <button class="btn play" id="tpgo">Пополнить</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "";
+// ===== Настройки: замените на свои =====
+// Сервисы: чтобы добавить ещё один режим, добавьте строку в список
+const SERVERS = [{name:"CS-BLAZE #1", map:"de_mirage", ip:"45.139.84.23:27015", players:0, max:24}];
+const SERVER = SERVERS[0];
+// =======================================
+const SHOP=[["Разбан","Снимаем бан за нарушение (кроме читов).","150 ₴"],["Размут","Снимаем блокировку чата и голоса.","50 ₴"],["Свой префикс","Цветной тег перед ником в чате.","80 ₴"],["Приоритетный слот","Вход на заполненный сервер.","100 ₴"]];
+const PERKS=[["VIP","99 ₴",["Тег VIP в чате","Слот резерва","Выбор ножа"]],["VIP+","199 ₴",["Всё из VIP","Скины в игре","Приоритет в очереди"],1],["Premium","349 ₴",["Всё из VIP+","Свой префикс","Поддержка проекта"]]];
+const PLAYERS=[["Player_One",12840,9120,214],["NoScopeKing",11200,8800,198],["Blazer",9870,7300,176],["Rush_B",8420,7100,160],["Ghost",7300,6500,141],["Viper",6100,5900,120],["Nova",5200,5400,98],["Wolf",4100,4600,77]];
+const BANS=[["cheater228","Читы","Admin","2026-11-28","Навсегда"],["toxic_guy","Оскорбления","Admin","2026-12-01","7 дней"],["ad_bot","Реклама","Admin","2026-12-02","Навсегда"],["griefer","Тимкилл","Admin","2026-12-03","1 день"]];
+const RULES=[["1. Общие правила",["Относитесь к игрокам с уважением.","Незнание правил не освобождает от ответственности.","Администрация вправе выдать наказание по ситуации.","Запрещено обманывать администрацию и выдавать себя за неё."]],
+["2. Чат и голосовой чат",["Запрещены оскорбления, расизм, угрозы и провокации.","Запрещён спам, флуд и капс.","Запрещена реклама сторонних проектов и серверов.","В голосовом чате не включайте музыку и не шумите."]],
+["3. Читы и стороннее ПО",["Любые читы и макросы запрещены, бан навсегда.","Запрещено использовать баги и эксплойты карты.","Запрещён обход бана через другой аккаунт."]],
+["4. Игровой процесс",["Запрещён тимкилл и намеренный вред своей команде.","Запрещено блокировать союзников и мешать им.","Не покидайте раунд без причины, это считается гриферством.","Не раскрывайте позиции врагов с наблюдателя."]],
+["5. Наказания и апелляция",["Срок наказания зависит от тяжести нарушения.","Оспорить наказание можно через поддержку с доказательствами.","Разбан за читы не продаётся."]]];
+let user=null, tab="7 дней";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2800)}
+
+function openMenu(v){
+  const pct=Math.round(v.players/v.max*100);
+  $("#mb").innerHTML=`
+    <div class="mh"><img src="logo.png" alt=""><div><h3 class="h" id="mt">${esc(v.name)}</h3><span class="live ${v.online===false?"off":""}"><i></i>${v.online===false?"Сервер офлайн":"Сервер онлайн"}</span></div></div>
+    <div class="kv"><span>Онлайн</span><b>${v.players} / ${v.max} игроков</b></div>
+    <div class="mbar"><i style="width:${pct}%"></i></div>
+    <div class="kv"><span>Карта</span><b>${esc(v.map)}</b></div>
+    <div class="kv"><span>Режим</span><b>Public</b></div>
+    <div class="kv"><span>IP-адрес</span></div>
+    <div class="ipbox"><code>${esc(v.ip)}</code><button id="cp">Копировать</button></div>
+    <div class="kv" style="border:0;padding:4px 0"><span>Через консоль: <b>connect ${esc(v.ip)}</b></span></div>
+    ${user?`<button class="btn play" id="run">Запустить CS2</button>`:`<button class="btn steam" id="mlog" style="width:100%;justify-content:center">Войти через Steam</button><p class="hint">Войдите, чтобы подключиться кнопкой</p>`}`;
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(v.ip);toast("IP скопирован")}catch(e){toast("IP: "+v.ip)}};
+  if($("#run"))$("#run").onclick=()=>{location.href="steam://connect/"+v.ip;toast("Запускаем CS2…")};
+  if($("#mlog"))$("#mlog").onclick=()=>{closeMenu();login()};
+  $("#ov").classList.add("show");
+}
+function closeMenu(){$("#ov").classList.remove("show")}
+$("#mx").onclick=closeMenu;
+$("#ov").onclick=e=>{if(e.target.id==="ov")closeMenu()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function renderSrv(){
+  $("#srvs").innerHTML=SERVERS.map((v,i)=>`<button class="srow ${v.online===false?"off":""}" data-i="${i}"><span class="ring">${v.players}</span><div class="sn"><b>${esc(v.name)}</b><small>${esc(v.ip)} · ${v.online===false?`<span>Сервер офлайн</span>`:`${v.players}/${v.max}`}</small></div><span class="pill">${esc(v.map)}</span>${v.ping!==undefined?`<span class="pill pg">~${v.ping} ms</span>`:""}<span class="go">Играть</span></button>`).join("");
+  const tp=SERVERS.reduce((a,v)=>a+v.players,0),tm=SERVERS.reduce((a,v)=>a+v.max,0);
+  $("#tot").textContent=tp;$("#tmax").textContent="/ "+tm;$("#onl").textContent=tp;
+  $("#srvc").textContent=SERVERS.filter(v=>v.online!==false).length+"/"+SERVERS.length;$("#scn").textContent="серверов: "+SERVERS.length;
+}
+$("#srvs").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openMenu(SERVERS[b.dataset.i])};
+renderSrv();
+async function pollServers(){
+  try{
+    const r=await fetch(API+"/api/servers",{credentials:"include"});if(!r.ok)return;
+    for(const x of await r.json()){
+      const v=SERVERS.find(s=>s.ip===x.ip);if(!v)continue;
+      v.online=x.online;
+      if(x.online){v.players=x.humans;v.max=x.max;v.map=x.map||v.map;v.ping=x.ping}else{v.players=0;v.ping=undefined}
+    }
+    renderSrv();
+  }catch(e){}
+}
+
+const SAD=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 16c1-1.2 2-1.7 3-1.7s2 .5 3 1.7"/></svg>`;
+async function renderCommunity(){
+  let d={today:[],newest:[],donors:[]};
+  try{const r=await fetch(API+"/api/community",{credentials:"include"});if(r.ok)d=await r.json()}catch(e){}
+  const row=(u,sub)=>`<div class="cu">${avatarHTML(u,"av36")}<div><b>${esc(u.name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div></div>`;
+  const list=(a,empty,fn)=>a&&a.length?a.map(fn).join(""):`<div class="empty">${SAD}<span>${empty}</span></div>`;
+  $("#cm-today").innerHTML=list(d.today,"Пока никого нет",u=>row(u));
+  $("#cm-new").innerHTML=list(d.newest,"Пока никого нет",u=>row(u));
+  $("#cm-don").innerHTML=list(d.donors,"Пока никто не поддержал проект",u=>row(u,fmt(u.total)));
+}
+function renderPC(){
+  const c=$("#pc");
+  if(!user){
+    c.innerHTML=`<div class="pbn"></div><div class="pbd"><div class="pav"><img class="av64" src="logo.png" alt="Логотип CS-BLAZE"></div><h3 class="h">CS-BLAZE</h3><p class="mu" style="margin:4px 0 16px">Войдите, чтобы увидеть профиль и баланс</p><button class="steam" id="pc-in" style="width:100%;justify-content:center">Войти через Steam</button></div>`;
+    $("#pc-in").onclick=login;return;
+  }
+  c.innerHTML=`<div class="pbn"><span class="role">Участник CS-BLAZE</span></div><div class="pbd"><div class="pav">${avatarHTML(user,"av64")}</div><h3 class="h">${esc(user.name)}</h3><p class="on2"><i></i>Онлайн</p>
+  <div class="pbal"><div><small>Баланс</small><b id="pcbal">${fmt(user.balance)}</b></div><button class="btn lime sm" id="pc-top"><span>+</span> Пополнить</button></div>
+  <a class="pm" href="#profile">${IC("M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6")}Мой профиль</a>
+  <a class="pm" href="#inventory">${IC("M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10")}Инвентарь</a>
+  <a class="pm" href="#bonus">${IC("M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 7 4 8 6M12 7c2-4 5-3 4-1")}Бонусы</a>
+  <button class="pm out" id="pc-out">${IC("M10 4H4v16h6M16 8l4 4-4 4M20 12H9")}Выйти</button></div>`;
+  $("#pc-top").onclick=openTop;$("#pc-out").onclick=logout;
+}
+
+const H=(t,d)=>`<div class="vh"><h2 class="h fire">${t}</h2><p>${d}</p></div>`;
+const V=k=>$("#v-"+k);
+function renderShop(){
+  V("shop").innerHTML=H("Магазин","Покупки привязаны к вашему Steam-аккаунту")+`<div class="g3">`+SHOP.map((x,i)=>`<div class="panel it"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><div class="pr">${esc(x[2])}</div><button class="btn play buy" data-n="${esc(x[0])}">Купить</button></div>`).join("")+`</div>`;
+}
+function renderPerks(){
+  V("perks").innerHTML=H("Привилегии","Поддержите проект и получите бонусы в игре")+`<div class="g3">`+PERKS.map(x=>`<div class="panel it ${x[3]?"hot":""}"><h3 class="h">${esc(x[0])}</h3><div class="pr">${esc(x[1])} <small>/ месяц</small></div><ul>${x[2].map(i=>`<li>${esc(i)}</li>`).join("")}</ul><button class="btn play buy" data-n="${esc(x[0])}">Выбрать</button></div>`).join("")+`</div>`;
+}
+function table(id,head,rows){return `<div class="panel tw"><table class="tbl"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${head.length}" style="color:var(--mute)">Ничего не найдено</td></tr>`}</tbody></table></div>`}
+function searchView(k,title,desc,head,data,row){
+  const draw=q=>{const r=data.filter(x=>x[0].toLowerCase().includes(q.toLowerCase())).map(row).join("");$("#"+k+"-t").innerHTML=table(k,head,r)};
+  V(k).innerHTML=H(title,desc)+`<input class="q" id="${k}-q" placeholder="Поиск по нику" aria-label="Поиск по нику"><div id="${k}-t"></div>`;
+  draw("");$("#"+k+"-q").oninput=e=>draw(e.target.value);
+}
+function renderStats(){
+  const d=[...PLAYERS].sort((a,b)=>b[1]-a[1]);
+  searchView("stats","Статистика","Рейтинг игроков по убийствам",["#","Игрок","Убийства","Смерти","K/D","Часов"],d,
+    x=>`<tr><td>${d.indexOf(x)+1}</td><td><b>${esc(x[0])}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${(x[1]/x[2]).toFixed(2)}</td><td>${x[3]}</td></tr>`);
+}
+function renderBans(){
+  searchView("bans","Баны","Список заблокированных игроков",["Игрок","Причина","Админ","Дата","Срок"],BANS,
+    x=>`<tr><td><b>${esc(x[0])}</b></td><td><span class="tag">${esc(x[1])}</span></td><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`);
+}
+function renderRules(){
+  V("rules").innerHTML=H("Правила сервера","Играя на CS-BLAZE, вы соглашаетесь с этими правилами")+RULES.map((r,i)=>`<details class="rl" ${i?"":"open"}><summary>${esc(r[0])}</summary><ol>${r[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ol></details>`).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".buy");if(b)toast("«"+b.dataset.n+"»: оплата пока не подключена")});
+function needLogin(k,t){
+  if(user)return false;
+  V(k).innerHTML=H(t,"Нужен вход через Steam")+`<div class="panel it"><p>Войдите через Steam, чтобы открыть этот раздел.</p><div><button class="btn steam" id="pl-in">Войти через Steam</button></div></div>`;
+  $("#pl-in").onclick=login;return true;
+}
+function renderProfile(){
+  if(needLogin("profile","Профиль"))return;
+  const t=[["Баланс",fmt(user.balance)],["Часов в игре","—"],["Убийства","—"],["K/D","—"]];
+  V("profile").innerHTML=H("Профиль","Ваш аккаунт Steam")+`<div class="panel prof">${avatarHTML(user,"av44")}<div><h3 class="h">${esc(user.name)}</h3><p>SteamID64: ${esc(user.steamid)}</p><a class="btn ip sm" target="_blank" rel="noopener" href="https://steamcommunity.com/profiles/${encodeURIComponent(user.steamid)}">Профиль в Steam</a></div></div>
+  <div class="stats st4" style="margin-top:18px">${t.map(x=>`<div class="st"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}</div>
+  <p class="hint" style="text-align:left">Личная статистика появится после подключения базы игроков.</p>`;
+}
+function renderInventory(){
+  if(needLogin("inventory","Инвентарь"))return;
+  V("inventory").innerHTML=H("Инвентарь","Ваши покупки и привилегии")+`<div class="panel it"><h3>Пока пусто</h3><p>Здесь будут показаны купленные привилегии и предметы.</p><div><a class="btn play sm" style="text-decoration:none;display:inline-block" href="#shop">Перейти в магазин</a></div></div>`;
+}
+function renderBonus(){
+  if(needLogin("bonus","Бонусы"))return;
+  const B=[["Ежедневный бонус","Заходите каждый день и получайте награду."],["Вход через Steam","Награда за привязку аккаунта."],["Подписка на Telegram","Подпишитесь на канал проекта и заберите бонус."]];
+  V("bonus").innerHTML=H("Бонусы","Награды для игроков проекта")+`<div class="g3">`+B.map(x=>`<div class="panel it"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><button class="btn play bn" data-n="${esc(x[0])}">Забрать</button></div>`).join("")+`</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".bn");if(b)toast("«"+b.dataset.n+"»: начисление бонусов появится после подключения базы")});
+function renderPrivacy(){
+  const S=[["Какие данные мы собираем","При входе через Steam мы получаем ваш SteamID64, ник и аватар. Пароль от Steam нам недоступен. Также сохраняем баланс и историю пополнений."],
+  ["Зачем нужны эти данные","Чтобы показывать ваш профиль, вести баланс и привилегии, а также защищать сайт от ботов."],
+  ["Cookie и память браузера","Мы используем cookie сессии для входа и сохраняем в браузере выбранный язык, согласие на cookie и отметку о пройденной проверке."],
+  ["Кому мы передаём данные","Мы не продаём ваши данные. Они могут быть переданы только платёжному провайдеру для обработки оплаты и по требованию закона."],
+  ["Сколько хранятся данные","Данные хранятся, пока у вас есть аккаунт на проекте. Вы можете запросить удаление данных, написав нам."]];
+  V("privacy").innerHTML=H("Политика конфиденциальности","Как CS-BLAZE обрабатывает ваши данные")+S.map(x=>`<div class="panel it" style="margin-bottom:14px"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("")
+   +`<div class="panel it"><h3>Контакты</h3><p>По вопросам данных пишите нам: <a class="lk" href="https://t.me/cs_blaze" target="_blank" rel="noopener">t.me/cs_blaze</a></p></div>`;
+}
+const VIEWS={home:null,privacy:renderPrivacy,shop:renderShop,perks:renderPerks,stats:renderStats,bans:renderBans,rules:renderRules,profile:renderProfile,inventory:renderInventory,bonus:renderBonus};
+function route(keep){
+  let k=location.hash.slice(1);if(!(k in VIEWS))k="home";
+  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+k);
+  document.querySelectorAll(".tn a").forEach(a=>a.classList.toggle("on",a.dataset.v===k));
+  if(VIEWS[k])VIEWS[k]();if(!keep)scrollTo(0,0);
+}
+addEventListener("hashchange",()=>route());route();
+
+const fmt=n=>String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₴";
+let demoPay=true;
+const IC=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="${d}"/></svg>`;
+const avatarHTML=(u,c)=>u.avatar?`<img class="${c}" src="${esc(u.avatar)}" alt="">`:`<span class="${c} noimg">${esc((u.name||"?")[0])}</span>`;
+async function logout(){
+  try{await fetch(API+"/auth/logout",{credentials:"include"})}catch(e){}
+  user=null;location.hash="";location.reload();
+}
+function renderAuth(){
+  const a=$("#auth");
+  if(user){
+    a.innerHTML=`<div class="bal"><div><small>Баланс</small><b id="balv">${fmt(user.balance)}</b></div><button class="plus" id="topbtn" aria-label="Пополнить баланс">+</button></div><div class="acc"><button class="avb" id="avb" aria-haspopup="true" aria-expanded="false" aria-label="Меню профиля">${avatarHTML(user,"av36")}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="dd" id="dd" role="menu">
+      <div class="who">${avatarHTML(user,"av44")}<div><b>${esc(user.name)}</b><br><a class="lk" href="#profile">Перейти в профиль</a></div></div>
+      <a class="mi vip" href="#perks">${IC("M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z")}Получить VIP</a>
+      <a class="mi" href="#profile">${IC("M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6")}Профиль</a>
+      <a class="mi" href="#inventory">${IC("M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10")}Инвентарь</a>
+      <a class="mi" href="#bonus">${IC("M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 7 4 8 6M12 7c2-4 5-3 4-1")}Бонусы</a>
+      <button class="mi" id="mtop">${IC("M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2zM3 7l2-3h12M17 13h2")}Пополнить баланс</button>
+      <hr>
+      <button class="mi" id="lo">${IC("M10 4H4v16h6M16 8l4 4-4 4M20 12H9")}Выйти</button>
+    </div></div>`;
+    $("#avb").onclick=e=>{e.stopPropagation();const o=$("#dd").classList.toggle("open");$("#avb").setAttribute("aria-expanded",o)};
+    $("#dd").onclick=e=>{if(e.target.closest("a"))$("#dd").classList.remove("open")};
+    $("#lo").onclick=logout;
+    $("#topbtn").onclick=openTop;
+    $("#mtop").onclick=()=>{$("#dd").classList.remove("open");openTop()};
+  }else{
+    a.innerHTML=`<button class="steam" id="in">Войти через Steam</button>`;
+    $("#in").onclick=login;
+  }
+  renderPC();route(true);
+}
+document.addEventListener("click",e=>{const d=$("#dd");if(d&&!e.target.closest(".acc")){d.classList.remove("open");$("#avb").setAttribute("aria-expanded","false")}});
+addEventListener("keydown",e=>{const d=$("#dd");if(e.key==="Escape"&&d)d.classList.remove("open")});
+async function login(){
+  try{
+    const r=await fetch(API+"/api/me",{credentials:"include"});
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    if(d.user){user=d.user;renderAuth();return}
+    location.href=API+"/auth/steam";
+  }catch(e){
+    user={name:"DemoPlayer",steamid:"0",avatar:"",balance:0};
+    renderAuth();toast("Демо-вход. Для настоящего Steam запустите start.bat");
+  }
+}
+// ===== Анти-бот проверка: выбор оружия =====
+const WP={knife:["нож",`<svg viewBox="0 0 100 46" fill="currentColor"><path d="M6 28C20 20 34 15 48 15v16C34 31 20 31 6 28z"/><rect x="48" y="11" width="4" height="24" rx="1"/><rect x="52" y="17" width="40" height="12" rx="5"/></svg>`],pistol:["пистолет",`<svg viewBox="0 0 100 46" fill="currentColor"><rect x="12" y="8" width="76" height="15" rx="3"/><path d="M16 23h22l-4 21q-1 2-4 2h-8q-3 0-4-3z"/><path d="M42 23v9h12v-9" fill="none" stroke="currentColor" stroke-width="3"/></svg>`],rifle:["автомат",`<svg viewBox="0 0 100 46" fill="currentColor"><path d="M3 14l24-3v16L9 31z"/><rect x="26" y="11" width="32" height="13" rx="2"/><rect x="58" y="14" width="40" height="5"/><rect x="58" y="19" width="24" height="6" rx="2"/><path d="M42 24h12l-2 18q-2 3-6 1l-6-13z"/><path d="M28 24h9l-2 12h-7z"/></svg>`]};
+const cap={ans:"",srv:false,t:0};
+async function newQ(){
+  cap.t=Date.now();let q,opts;
+  try{const r=await fetch(API+"/api/captcha",{credentials:"include"});if(!r.ok)throw 0;const d=await r.json();cap.srv=true;q=d.q;opts=d.opts}
+  catch(e){cap.srv=false;const k=Object.keys(WP);q=k[Math.floor(Math.random()*3)];opts=k.sort(()=>Math.random()-.5)}
+  cap.ans=q;
+  $("#gq").textContent=WP[q][0];
+  $("#wp").innerHTML=opts.map(k=>`<button type="button" class="wb" data-k="${k}" aria-label="${WP[k][0]}">${WP[k][1]}</button>`).join("");
+}
+$("#wp").onclick=async e=>{
+  const b=e.target.closest(".wb");if(!b)return;
+  const k=b.dataset.k,hp=$("#gh").value,dt=Date.now()-cap.t,err=m=>{$("#ge").textContent=m;newQ()};
+  if(hp||dt<800){err("Слишком быстро. Попробуйте ещё раз.");return}
+  let ok=false;
+  if(cap.srv){try{ok=(await fetch(API+"/api/captcha",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({answer:k,hp})})).ok}catch(x){}}
+  else ok=k===cap.ans;
+  if(!ok){err("Это не то оружие. Попробуйте ещё раз.");return}
+  try{sessionStorage.setItem("hm","1")}catch(x){}
+  $("#gate").classList.remove("show");$("#ge").textContent="";cookieInit();
+};
+// ===== Cookie =====
+function cookieInit(){let c=null;try{c=localStorage.getItem("ck")}catch(e){}if(!c)$("#ck").classList.add("show")}
+function setC(v){try{localStorage.setItem("ck",v)}catch(e){}$("#ck").classList.remove("show");toast("Настройки cookie сохранены")}
+$("#ck-y").onclick=()=>setC("all");
+$("#ck-n").onclick=()=>setC("necessary");
+
+// ===== Защита от DDoS: проверка браузера (proof-of-work) =====
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
+async function solve(c,set){
+  for(let n=0;;n++){
+    if((await sha(c+n)).startsWith("000"))return n;
+    if(n%200===0){set(Math.min(88,10+n/60));await new Promise(r=>setTimeout(r))}
+  }
+}
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,"0")).join("");
+const seen=()=>{try{return Date.now()-Number(localStorage.getItem("sh"))<6048e5}catch(e){return false}};
+async function shield(){
+  const quiet=seen(),set=p=>$("#sb").style.width=p+"%",t0=Date.now();
+  $("#sid").textContent=rnd();
+  try{
+    if(!(window.crypto&&crypto.subtle))throw new Error("https");
+    set(8);
+    let d=null;
+    try{const r=await fetch(API+"/api/shield",{credentials:"include"});if(r.ok)d=await r.json()}catch(e){}
+    if(d&&d.done)set(85);
+    else{
+      const ch=d||{c:rnd()};
+      const n=await solve(ch.c,set);set(94);
+      if(d){
+        const r=await fetch(API+"/api/shield",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({...ch,nonce:n})});
+        if(!r.ok)throw new Error("rejected");
+      }
+    }
+    set(100);
+    await new Promise(r=>setTimeout(r,quiet?0:Math.max(0,1300-(Date.now()-t0))));
+    try{localStorage.setItem("sh",Date.now())}catch(x){}
+    $("#shield").classList.add("hide");setTimeout(()=>$("#shield").remove(),quiet?0:500);
+  }catch(e){
+    $("#shield").style.display="";
+    $("#sm").textContent=e.message==="https"?"Откройте сайт по HTTPS или через localhost, иначе проверка не работает.":"Проверка не пройдена. Попробуйте ещё раз.";
+    $("#sr").hidden=false;$("#sr").onclick=()=>location.reload();
+    await new Promise(()=>{}); // остаёмся на экране проверки
+  }
+}
+
+async function boot(){
+  let human=false;
+  try{human=sessionStorage.getItem("hm")==="1"}catch(e){}
+  try{const r=await fetch(API+"/api/me",{credentials:"include"});if(r.ok){const d=await r.json();user=d.user;if(d.human)human=true;if(d.demo!==undefined)demoPay=d.demo}}catch(e){}
+  renderAuth();renderCommunity();pollServers();setInterval(pollServers,15000);
+  if(human)cookieInit();else{$("#gate").classList.add("show");newQ()}
+}
+// ===== Пополнение баланса =====
+const AM=[50,100,200,500];
+function openTop(){
+  $("#amts").innerHTML=AM.map(a=>`<button class="amt" data-a="${a}">${a} ₴</button>`).join("");
+  $("#tpa").value="";$("#tpe").textContent="";$("#tpd").hidden=!demoPay;$("#tp").classList.add("show");
+}
+const markAmt=()=>[...$("#amts").children].forEach(x=>x.classList.toggle("on",x.dataset.a===$("#tpa").value));
+$("#amts").onclick=e=>{const b=e.target.closest("[data-a]");if(b){$("#tpa").value=b.dataset.a;markAmt()}};
+$("#tpa").oninput=markAmt;
+$("#tpx").onclick=()=>$("#tp").classList.remove("show");
+$("#tp").onclick=e=>{if(e.target.id==="tp")$("#tp").classList.remove("show")};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#tp").classList.remove("show")});
+$("#tpgo").onclick=async()=>{
+  const a=Number($("#tpa").value),err=m=>$("#tpe").textContent=m;
+  if(!Number.isInteger(a)||a<10||a>10000){err("Введите сумму от 10 до 10 000 ₴");return}
+  $("#tpgo").disabled=true;
+  try{
+    let r=null,nb;
+    try{r=await fetch(API+"/api/topup",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:a})})}catch(e){}
+    if(r===null)nb=(user.balance||0)+a; // сервера нет: демо на странице
+    else if(r.status===501){err("Платёжная система ещё не подключена.");return}
+    else if(!r.ok){err("Не удалось пополнить баланс. Попробуйте позже.");return}
+    else nb=(await r.json()).balance;
+    user.balance=nb;$("#balv").textContent=fmt(nb);if($("#pcbal"))$("#pcbal").textContent=fmt(nb);
+    $("#tp").classList.remove("show");toast("Баланс пополнен");
+    if(location.hash==="#profile")route(true);
+  }finally{$("#tpgo").disabled=false}
+};
+
+// ===== Языки (RU по умолчанию, UK / EN / PL) =====
+const LANGS={uk:"Українська",en:"English",pl:"Polski"},IDX={uk:0,en:1,pl:2};
+const D={
+"Проверка соединения":["Перевірка з’єднання","Connection check","Sprawdzanie połączenia"],
+"Защита от DDoS проверяет ваш браузер. Это займёт пару секунд.":["Захист від DDoS перевіряє ваш браузер. Це займе кілька секунд.","DDoS protection is checking your browser. This takes a few seconds.","Ochrona DDoS sprawdza Twoją przeglądarkę. To potrwa kilka sekund."],
+"Повторить":["Повторити","Retry","Spróbuj ponownie"],"ID проверки:":["ID перевірки:","Check ID:","ID sprawdzenia:"],
+"онлайн":["онлайн","online","online"],"Главная":["Головна","Home","Start"],"Магазин":["Магазин","Shop","Sklep"],
+"Привилегии":["Привілеї","Perks","Przywileje"],"Статистика":["Статистика","Stats","Statystyki"],"Баны":["Бани","Bans","Bany"],"Правила":["Правила","Rules","Regulamin"],
+"Играй на CS-BLAZE":["Грай на CS-BLAZE","Play on CS-BLAZE","Graj na CS-BLAZE"],"без лишнего":["без зайвого","no fluff","bez zbędnych dodatków"],
+"Публичный сервер CS2. Войди через Steam, нажми «Играть» и сразу в бой.":["Публічний сервер CS2. Увійди через Steam, натисни «Грати» і одразу в бій.","Public CS2 server. Sign in with Steam, press “Play” and jump right in.","Publiczny serwer CS2. Zaloguj się przez Steam, kliknij „Graj” i od razu do walki."],
+"Играть сейчас":["Грати зараз","Play now","Graj teraz"],"Скопировать IP":["Скопіювати IP","Copy IP","Skopiuj IP"],
+"Серверы":["Сервери","Servers","Serwery"],"Сервер":["Сервер","Server","Serwer"],"Режим":["Режим","Mode","Tryb"],"Игроки":["Гравці","Players","Gracze"],
+"До Нового года":["До Нового року","Until New Year","Do Nowego Roku"],"дней":["днів","days","dni"],"часов":["годин","hours","godzin"],"минут":["хвилин","minutes","minut"],"секунд":["секунд","seconds","sekund"],
+"Топ игроков проекта":["Топ гравців проєкту","Top players","Najlepsi gracze projektu"],
+"Конфиденциальность":["Конфіденційність","Privacy","Prywatność"],"Контакты":["Контакти","Contacts","Kontakt"],"Поддержка":["Підтримка","Support","Wsparcie"],
+"© 2026 CS-BLAZE · Проект не связан с Valve":["© 2026 CS-BLAZE · Проєкт не пов’язаний з Valve","© 2026 CS-BLAZE · Not affiliated with Valve","© 2026 CS-BLAZE · Projekt niezwiązany z Valve"],
+"Проверка безопасности":["Перевірка безпеки","Security check","Weryfikacja bezpieczeństwa"],
+"Выберите правильное оружие, чтобы продолжить.":["Оберіть правильну зброю, щоб продовжити.","Choose the right weapon to continue.","Wybierz właściwą broń, aby kontynuować."],
+"Нажмите на:":["Натисніть на:","Click on:","Kliknij:"],
+"Мы используем cookie, чтобы работал вход через Steam и сайт не ломался. Без них вход невозможен.":["Ми використовуємо cookie, щоб працював вхід через Steam і сайт не ламався. Без них вхід неможливий.","We use cookies so Steam sign-in works and the site doesn’t break. Sign-in is impossible without them.","Używamy plików cookie, aby działało logowanie przez Steam i strona się nie psuła. Bez nich logowanie jest niemożliwe."],
+"Принять":["Прийняти","Accept","Akceptuję"],"Только необходимые":["Лише необхідні","Necessary only","Tylko niezbędne"],
+"Сервер онлайн":["Сервер онлайн","Server online","Serwer online"],"Онлайн":["Онлайн","Online","Online"],"Карта":["Мапа","Map","Mapa"],
+"IP-адрес":["IP-адреса","IP address","Adres IP"],"Копировать":["Копіювати","Copy","Kopiuj"],"Через консоль:":["Через консоль:","Via console:","Przez konsolę:"],
+"Запустить CS2":["Запустити CS2","Launch CS2","Uruchom CS2"],"Войти через Steam":["Увійти через Steam","Sign in with Steam","Zaloguj przez Steam"],
+"Войдите, чтобы подключиться кнопкой":["Увійдіть, щоб підключитися кнопкою","Sign in to connect with one click","Zaloguj się, aby połączyć jednym kliknięciem"],
+"Играть":["Грати","Play","Graj"],"Ничего не найдено":["Нічого не знайдено","Nothing found","Nic nie znaleziono"],"Купить":["Купити","Buy","Kup"],
+"/ месяц":["/ місяць","/ month","/ miesiąc"],"Выбрать":["Обрати","Choose","Wybierz"],
+"Войдите через Steam, чтобы открыть этот раздел.":["Увійдіть через Steam, щоб відкрити цей розділ.","Sign in with Steam to open this section.","Zaloguj się przez Steam, aby otworzyć tę sekcję."],
+"Профиль в Steam":["Профіль у Steam","Steam profile","Profil Steam"],
+"Личная статистика появится после подключения базы игроков.":["Особиста статистика з’явиться після підключення бази гравців.","Personal stats will appear once the player database is connected.","Statystyki osobiste pojawią się po podłączeniu bazy graczy."],
+"Пока пусто":["Поки порожньо","Nothing here yet","Na razie pusto"],
+"Здесь будут показаны купленные привилегии и предметы.":["Тут будуть показані придбані привілеї та предмети.","Purchased perks and items will be shown here.","Tutaj pojawią się zakupione przywileje i przedmioty."],
+"Перейти в магазин":["Перейти в магазин","Go to shop","Przejdź do sklepu"],"Забрать":["Забрати","Claim","Odbierz"],
+"Перейти в профиль":["Перейти до профілю","Go to profile","Przejdź do profilu"],
+"Логотип CS-BLAZE":["Логотип CS-BLAZE","CS-BLAZE logo","Logo CS-BLAZE"],
+"Поиск по названию или карте":["Пошук за назвою або мапою","Search by name or map","Szukaj po nazwie lub mapie"],
+"Поиск сервера":["Пошук сервера","Server search","Szukaj serwera"],"Закрыть":["Закрити","Close","Zamknij"],
+"Всего игроков":["Усього гравців","Total players","Wszystkich graczy"],"За 7 дней":["За 7 днів","Last 7 days","Ostatnie 7 dni"],"Сегодня":["Сьогодні","Today","Dzisiaj"],
+"VIP игроков":["VIP-гравців","VIP players","Gracze VIP"],"Заблокировано":["Заблоковано","Banned","Zbanowanych"],"Заглушено":["Заглушено","Muted","Wyciszonych"],
+"7 дней":["7 днів","7 days","7 dni"],"30 дней":["30 днів","30 days","30 dni"],"Всё время":["Весь час","All time","Cały czas"],
+"Разбан":["Розбан","Unban","Unban"],"Снимаем бан за нарушение (кроме читов).":["Знімаємо бан за порушення (крім читів).","We lift bans for violations (except cheating).","Zdejmujemy bana za wykroczenia (poza cheatami)."],
+"Размут":["Розмут","Unmute","Unmute"],"Снимаем блокировку чата и голоса.":["Знімаємо блокування чату та голосу.","We lift chat and voice restrictions.","Zdejmujemy blokadę czatu i głosu."],
+"Свой префикс":["Власний префікс","Custom prefix","Własny prefiks"],"Цветной тег перед ником в чате.":["Кольоровий тег перед ніком у чаті.","A colored tag before your name in chat.","Kolorowy tag przed nickiem na czacie."],
+"Приоритетный слот":["Пріоритетний слот","Priority slot","Priorytetowy slot"],"Вход на заполненный сервер.":["Вхід на заповнений сервер.","Join a full server.","Wejście na pełny serwer."],
+"Тег VIP в чате":["Тег VIP у чаті","VIP tag in chat","Tag VIP na czacie"],"Слот резерва":["Резервний слот","Reserved slot","Slot rezerwowy"],"Выбор ножа":["Вибір ножа","Knife choice","Wybór noża"],
+"Всё из VIP":["Усе з VIP","Everything from VIP","Wszystko z VIP"],"Скины в игре":["Скіни в грі","In-game skins","Skiny w grze"],"Приоритет в очереди":["Пріоритет у черзі","Queue priority","Priorytet w kolejce"],
+"Всё из VIP+":["Усе з VIP+","Everything from VIP+","Wszystko z VIP+"],"Поддержка проекта":["Підтримка проєкту","Support the project","Wsparcie projektu"],
+"Читы":["Чити","Cheating","Cheaty"],"Навсегда":["Назавжди","Permanent","Na zawsze"],"Оскорбления":["Образи","Insults","Obelgi"],"Реклама":["Реклама","Advertising","Reklama"],"Тимкилл":["Тімкіл","Teamkill","Teamkill"],"1 день":["1 день","1 day","1 dzień"],
+"1. Общие правила":["1. Загальні правила","1. General rules","1. Zasady ogólne"],
+"Относитесь к игрокам с уважением.":["Ставтеся до гравців з повагою.","Treat other players with respect.","Szanuj innych graczy."],
+"Незнание правил не освобождает от ответственности.":["Незнання правил не звільняє від відповідальності.","Not knowing the rules is no excuse.","Nieznajomość regulaminu nie zwalnia z odpowiedzialności."],
+"Администрация вправе выдать наказание по ситуации.":["Адміністрація має право видати покарання за ситуацією.","Admins may issue punishments at their discretion.","Administracja może nałożyć karę stosownie do sytuacji."],
+"Запрещено обманывать администрацию и выдавать себя за неё.":["Заборонено обманювати адміністрацію та видавати себе за неї.","Deceiving or impersonating admins is forbidden.","Zabronione jest oszukiwanie administracji i podszywanie się pod nią."],
+"2. Чат и голосовой чат":["2. Чат і голосовий чат","2. Chat and voice chat","2. Czat i czat głosowy"],
+"Запрещены оскорбления, расизм, угрозы и провокации.":["Заборонені образи, расизм, погрози та провокації.","Insults, racism, threats and provocation are forbidden.","Zabronione są obelgi, rasizm, groźby i prowokacje."],
+"Запрещён спам, флуд и капс.":["Заборонені спам, флуд і капс.","Spam, flooding and caps are forbidden.","Zabroniony jest spam, flood i caps."],
+"Запрещена реклама сторонних проектов и серверов.":["Заборонена реклама сторонніх проєктів і серверів.","Advertising other projects and servers is forbidden.","Zabroniona jest reklama innych projektów i serwerów."],
+"В голосовом чате не включайте музыку и не шумите.":["У голосовому чаті не вмикайте музику і не шуміть.","Don’t play music or make noise in voice chat.","Na czacie głosowym nie puszczaj muzyki i nie hałasuj."],
+"3. Читы и стороннее ПО":["3. Чити та стороннє ПЗ","3. Cheats and third-party software","3. Cheaty i oprogramowanie zewnętrzne"],
+"Любые читы и макросы запрещены, бан навсегда.":["Будь-які чити та макроси заборонені, бан назавжди.","Any cheats and macros are forbidden, permanent ban.","Wszelkie cheaty i makra są zabronione, ban na zawsze."],
+"Запрещено использовать баги и эксплойты карты.":["Заборонено використовувати баги та експлойти мапи.","Using bugs and map exploits is forbidden.","Zabronione jest wykorzystywanie błędów i exploitów map."],
+"Запрещён обход бана через другой аккаунт.":["Заборонено обхід бану через інший акаунт.","Evading a ban with another account is forbidden.","Zabronione jest omijanie bana przez inne konto."],
+"4. Игровой процесс":["4. Ігровий процес","4. Gameplay","4. Rozgrywka"],
+"Запрещён тимкилл и намеренный вред своей команде.":["Заборонені тімкіл і навмисна шкода своїй команді.","Teamkilling and deliberately harming your team is forbidden.","Zabronione jest teamkillowanie i celowe szkodzenie drużynie."],
+"Запрещено блокировать союзников и мешать им.":["Заборонено блокувати союзників і заважати їм.","Blocking or hindering teammates is forbidden.","Zabronione jest blokowanie sojuszników i przeszkadzanie im."],
+"Не покидайте раунд без причины, это считается гриферством.":["Не залишайте раунд без причини, це вважається грифінгом.","Don’t leave a round without reason; that counts as griefing.","Nie opuszczaj rundy bez powodu, to uznawane jest za griefing."],
+"Не раскрывайте позиции врагов с наблюдателя.":["Не розкривайте позиції ворогів із режиму спостерігача.","Don’t reveal enemy positions from spectator mode.","Nie ujawniaj pozycji wrogów z trybu obserwatora."],
+"5. Наказания и апелляция":["5. Покарання та апеляція","5. Punishments and appeals","5. Kary i odwołania"],
+"Срок наказания зависит от тяжести нарушения.":["Термін покарання залежить від тяжкості порушення.","Punishment length depends on the severity of the violation.","Czas kary zależy od wagi wykroczenia."],
+"Оспорить наказание можно через поддержку с доказательствами.":["Оскаржити покарання можна через підтримку з доказами.","You can appeal a punishment via support with evidence.","Od kary można się odwołać przez wsparcie, podając dowody."],
+"Разбан за читы не продаётся.":["Розбан за чити не продається.","Unbans for cheating are not for sale.","Unbana za cheaty nie sprzedajemy."],
+"IP скопирован":["IP скопійовано","IP copied","IP skopiowano"],"Запускаем CS2…":["Запускаємо CS2…","Launching CS2…","Uruchamiamy CS2…"],
+"Покупки привязаны к вашему Steam-аккаунту":["Покупки прив’язані до вашого Steam-акаунта","Purchases are tied to your Steam account","Zakupy są przypisane do Twojego konta Steam"],
+"Поддержите проект и получите бонусы в игре":["Підтримайте проєкт і отримайте бонуси в грі","Support the project and get in-game bonuses","Wesprzyj projekt i zdobądź bonusy w grze"],
+"Поиск по нику":["Пошук за ніком","Search by nickname","Szukaj po nicku"],"Рейтинг игроков по убийствам":["Рейтинг гравців за вбивствами","Player ranking by kills","Ranking graczy według zabójstw"],
+"Игрок":["Гравець","Player","Gracz"],"Убийства":["Вбивства","Kills","Zabójstwa"],"Смерти":["Смерті","Deaths","Śmierci"],"Часов":["Годин","Hours","Godzin"],
+"Список заблокированных игроков":["Список заблокованих гравців","List of banned players","Lista zbanowanych graczy"],
+"Причина":["Причина","Reason","Powód"],"Админ":["Адмін","Admin","Admin"],"Дата":["Дата","Date","Data"],"Срок":["Термін","Duration","Czas"],
+"Правила сервера":["Правила сервера","Server rules","Regulamin serwera"],
+"Играя на CS-BLAZE, вы соглашаетесь с этими правилами":["Граючи на CS-BLAZE, ви погоджуєтесь з цими правилами","By playing on CS-BLAZE you agree to these rules","Grając na CS-BLAZE, akceptujesz ten regulamin"],
+"Нужен вход через Steam":["Потрібен вхід через Steam","Steam sign-in required","Wymagane logowanie przez Steam"],
+"Профиль":["Профіль","Profile","Profil"],"Часов в игре":["Годин у грі","Hours played","Godzin w grze"],"Место в топе":["Місце в топі","Top rank","Miejsce w rankingu"],
+"Ваш аккаунт Steam":["Ваш акаунт Steam","Your Steam account","Twoje konto Steam"],"Инвентарь":["Інвентар","Inventory","Ekwipunek"],
+"Ваши покупки и привилегии":["Ваші покупки та привілеї","Your purchases and perks","Twoje zakupy i przywileje"],
+"Бонусы":["Бонуси","Bonuses","Bonusy"],"Ежедневный бонус":["Щоденний бонус","Daily bonus","Bonus dzienny"],
+"Заходите каждый день и получайте награду.":["Заходьте щодня й отримуйте нагороду.","Visit every day and get a reward.","Wchodź codziennie i odbieraj nagrodę."],
+"Вход через Steam":["Вхід через Steam","Steam sign-in","Logowanie przez Steam"],"Награда за привязку аккаунта.":["Нагорода за прив’язку акаунта.","Reward for linking your account.","Nagroda za powiązanie konta."],
+"Подписка на Telegram":["Підписка на Telegram","Telegram subscription","Subskrypcja Telegram"],
+"Подпишитесь на канал проекта и заберите бонус.":["Підпишіться на канал проєкту й заберіть бонус.","Subscribe to the project channel and claim your bonus.","Zasubskrybuj kanał projektu i odbierz bonus."],
+"Награды для игроков проекта":["Нагороди для гравців проєкту","Rewards for project players","Nagrody dla graczy projektu"],
+"Меню профиля":["Меню профілю","Profile menu","Menu profilu"],
+"Демо-вход. Для настоящего Steam запустите start.bat":["Демо-вхід. Для справжнього Steam запустіть start.bat","Demo sign-in. Run start.bat for real Steam login","Logowanie demo. Uruchom start.bat, aby użyć prawdziwego Steam"],
+"нож":["ніж","knife","nóż"],"пистолет":["пістолет","pistol","pistolet"],"автомат":["автомат","rifle","karabin"],
+"Слишком быстро. Попробуйте ещё раз.":["Занадто швидко. Спробуйте ще раз.","Too fast. Try again.","Za szybko. Spróbuj ponownie."],
+"Это не то оружие. Попробуйте ещё раз.":["Це не та зброя. Спробуйте ще раз.","That’s not the right weapon. Try again.","To nie ta broń. Spróbuj ponownie."],
+"Настройки cookie сохранены":["Налаштування cookie збережено","Cookie settings saved","Ustawienia cookie zapisane"],
+"Откройте сайт по HTTPS или через localhost, иначе проверка не работает.":["Відкрийте сайт через HTTPS або localhost, інакше перевірка не працює.","Open the site over HTTPS or localhost, otherwise the check won’t work.","Otwórz stronę przez HTTPS lub localhost, inaczej weryfikacja nie działa."],
+"Проверка не пройдена. Попробуйте ещё раз.":["Перевірку не пройдено. Спробуйте ще раз.","Check failed. Please try again.","Weryfikacja nieudana. Spróbuj ponownie."],
+"Выйти":["Вийти","Log out","Wyloguj"],"Получить VIP":["Отримати VIP","Get VIP","Zdobądź VIP"],
+"Баланс":["Баланс","Balance","Saldo"],"Пополнить баланс":["Поповнити баланс","Top up balance","Doładuj saldo"],
+"Пополнение баланса":["Поповнення балансу","Top up balance","Doładowanie salda"],
+"Выберите сумму или введите свою.":["Оберіть суму або введіть свою.","Choose an amount or enter your own.","Wybierz kwotę lub wpisz własną."],
+"Своя сумма":["Своя сума","Custom amount","Własna kwota"],
+"Демо-режим: деньги не списываются.":["Демо-режим: гроші не списуються.","Demo mode: no real money is charged.","Tryb demo: pieniądze nie są pobierane."],
+"Пополнить":["Поповнити","Top up","Doładuj"],"Баланс пополнен":["Баланс поповнено","Balance topped up","Saldo doładowane"],
+"Введите сумму от 10 до 10 000 ₴":["Введіть суму від 10 до 10 000 ₴","Enter an amount from 10 to 10,000 ₴","Wpisz kwotę od 10 do 10 000 ₴"],
+"Платёжная система ещё не подключена.":["Платіжну систему ще не підключено.","The payment system is not connected yet.","System płatności nie jest jeszcze podłączony."],
+"Не удалось пополнить баланс. Попробуйте позже.":["Не вдалося поповнити баланс. Спробуйте пізніше.","Couldn’t top up the balance. Please try later.","Nie udało się doładować salda. Spróbuj później."],
+"Игроки за сегодня":["Гравці за сьогодні","Players today","Gracze dzisiaj"],"Новые игроки":["Нові гравці","New players","Nowi gracze"],
+"Топ доноры":["Топ донори","Top donors","Najlepsi darczyńcy"],"Наши серверы":["Наші сервери","Our servers","Nasze serwery"],
+"Пока никого нет":["Поки нікого немає","Nobody here yet","Na razie nikogo"],
+"Пока никто не поддержал проект":["Поки ніхто не підтримав проєкт","Nobody has supported the project yet","Nikt jeszcze nie wsparł projektu"],
+"Участник CS-BLAZE":["Учасник CS-BLAZE","CS-BLAZE member","Członek CS-BLAZE"],"Мой профиль":["Мій профіль","My profile","Mój profil"],
+"Наши социальные сети":["Наші соцмережі","Our social networks","Nasze media społecznościowe"],
+"Войдите, чтобы увидеть профиль и баланс":["Увійдіть, щоб побачити профіль і баланс","Sign in to see your profile and balance","Zaloguj się, aby zobaczyć profil i saldo"],
+"Политика конфиденциальности":["Політика конфіденційності","Privacy policy","Polityka prywatności"],
+"Как CS-BLAZE обрабатывает ваши данные":["Як CS-BLAZE обробляє ваші дані","How CS-BLAZE handles your data","Jak CS-BLAZE przetwarza Twoje dane"],
+"Какие данные мы собираем":["Які дані ми збираємо","What data we collect","Jakie dane zbieramy"],
+"При входе через Steam мы получаем ваш SteamID64, ник и аватар. Пароль от Steam нам недоступен. Также сохраняем баланс и историю пополнений.":["При вході через Steam ми отримуємо ваш SteamID64, нік і аватар. Пароль від Steam нам недоступний. Також зберігаємо баланс та історію поповнень.","When you sign in with Steam we receive your SteamID64, nickname and avatar. We never have access to your Steam password. We also store your balance and top-up history.","Przy logowaniu przez Steam otrzymujemy Twój SteamID64, nick i awatar. Nie mamy dostępu do hasła Steam. Zapisujemy też saldo i historię doładowań."],
+"Зачем нужны эти данные":["Навіщо ці дані","Why we need this data","Do czego potrzebujemy tych danych"],
+"Чтобы показывать ваш профиль, вести баланс и привилегии, а также защищать сайт от ботов.":["Щоб показувати ваш профіль, вести баланс і привілеї, а також захищати сайт від ботів.","To show your profile, manage your balance and perks, and protect the site from bots.","Aby pokazywać Twój profil, obsługiwać saldo i przywileje oraz chronić stronę przed botami."],
+"Cookie и память браузера":["Cookie та пам’ять браузера","Cookies and browser storage","Pliki cookie i pamięć przeglądarki"],
+"Мы используем cookie сессии для входа и сохраняем в браузере выбранный язык, согласие на cookie и отметку о пройденной проверке.":["Ми використовуємо cookie сесії для входу та зберігаємо в браузері обрану мову, згоду на cookie і позначку про пройдену перевірку.","We use a session cookie for sign-in and store your chosen language, cookie consent and the completed-check flag in your browser.","Używamy cookie sesji do logowania i zapisujemy w przeglądarce wybrany język, zgodę na cookie oraz znacznik zaliczonej weryfikacji."],
+"Кому мы передаём данные":["Кому ми передаємо дані","Who we share data with","Komu przekazujemy dane"],
+"Мы не продаём ваши данные. Они могут быть переданы только платёжному провайдеру для обработки оплаты и по требованию закона.":["Ми не продаємо ваші дані. Їх можуть передати лише платіжному провайдеру для обробки оплати та за вимогою закону.","We don’t sell your data. It may only be shared with the payment provider to process payments, or when required by law.","Nie sprzedajemy Twoich danych. Możemy je przekazać tylko operatorowi płatności w celu obsługi płatności lub na żądanie prawa."],
+"Сколько хранятся данные":["Скільки зберігаються дані","How long we keep data","Jak długo przechowujemy dane"],
+"Данные хранятся, пока у вас есть аккаунт на проекте. Вы можете запросить удаление данных, написав нам.":["Дані зберігаються, поки у вас є акаунт на проєкті. Ви можете попросити видалити дані, написавши нам.","Data is kept while you have an account on the project. You can request deletion by contacting us.","Dane są przechowywane, dopóki masz konto w projekcie. Możesz poprosić o usunięcie danych, pisząc do nas."],
+"По вопросам данных пишите нам:":["З питань даних пишіть нам:","For data questions, contact us:","W sprawach danych napisz do nas:"],
+"Сервер офлайн":["Сервер офлайн","Server offline","Serwer offline"],"Язык":["Мова","Language","Język"],"Выбранный язык":["Обрана мова","Selected language","Wybrany język"],"Выберите нужный":["Оберіть потрібну","Choose another","Wybierz inny"]
+};
+const nm=(x,i)=>D[x]?D[x][i]:x;
+const RX=[
+[/^серверов: (\d+)$/,(m,i)=>[`серверів: ${m[1]}`,`servers: ${m[1]}`,`serwerów: ${m[1]}`][i]],
+[/^Скопировано: (.+)$/,(m,i)=>["Скопійовано: ","Copied: ","Skopiowano: "][i]+m[1]],
+[/^«(.+)»: оплата пока не подключена$/,(m,i)=>[`«${nm(m[1],i)}»: оплату ще не підключено`,`“${nm(m[1],i)}”: payments are not connected yet`,`„${nm(m[1],i)}”: płatności nie są jeszcze podłączone`][i]],
+[/^«(.+)»: начисление бонусов появится после подключения базы$/,(m,i)=>[`«${nm(m[1],i)}»: нарахування бонусів з’явиться після підключення бази`,`“${nm(m[1],i)}”: bonuses will be credited once the database is connected`,`„${nm(m[1],i)}”: naliczanie bonusów pojawi się po podłączeniu bazy`][i]],
+[/^(\d+) \/ (\d+) игроков$/,(m,i)=>`${m[1]} / ${m[2]} `+["гравців","players","graczy"][i]],
+[/^(\d+) место$/,(m,i)=>[`${m[1]} місце`,`Place ${m[1]}`,`${m[1]}. miejsce`][i]]
+];
+let lang=(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})();if(!LANGS[lang])lang="uk";
+const CY=/[А-Яа-яЁё]/,AT=["placeholder","aria-label","title","alt"],orig=new WeakMap(),last=new WeakMap();
+function tr(core){
+  const i=IDX[lang],e=D[core];if(e)return e[i];
+  for(const [re,f] of RX){const m=core.match(re);if(m)return f(m,i)}
+  return core;
+}
+function tnode(n){
+  const p=n.parentNode;if(p&&/^(SCRIPT|STYLE)$/.test(p.nodeName))return;
+  const cur=n.nodeValue;let o=orig.get(n);
+  if(o===undefined||(cur!==o&&cur!==last.get(n))){if(!CY.test(cur))return;o=cur;orig.set(n,o)}
+  const v=o.match(/^\s*/)[0]+tr(o.trim())+o.match(/\s*$/)[0];
+  last.set(n,v);if(cur!==v)n.nodeValue=v;
+}
+function tattr(el){
+  const o=el.__o||(el.__o={}),l=el.__l||(el.__l={});
+  for(const a of AT){
+    if(!el.hasAttribute(a))continue;
+    const cur=el.getAttribute(a);
+    if(o[a]===undefined||(cur!==o[a]&&cur!==l[a])){if(!CY.test(cur))continue;o[a]=cur}
+    const v=tr(o[a]);l[a]=v;if(cur!==v)el.setAttribute(a,v);
+  }
+}
+function twalk(r){
+  if(r.nodeType===3)return tnode(r);
+  if(r.nodeType!==1)return;
+  tattr(r);r.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(tattr);
+  const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;const a=[];while(n=w.nextNode())a.push(n);a.forEach(tnode);
+}
+let busy=false;
+const mo=new MutationObserver(ms=>{
+  if(busy)return;busy=true;
+  try{for(const m of ms){if(m.type==="characterData")tnode(m.target);else if(m.type==="attributes")tattr(m.target);else m.addedNodes.forEach(twalk)}}
+  finally{busy=false;mo.takeRecords()}
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+const flag=l=>`<i class="fl fl-${l}">${l==="ru"?"RU":""}</i>`;
+function renderLang(){
+  $("#lf").innerHTML=flag(lang);
+  $("#lc").innerHTML=`<div class="lo cur">${flag(lang)}<b>${LANGS[lang]}</b></div>`;
+  $("#ll").innerHTML=Object.keys(LANGS).filter(k=>k!==lang).map(k=>`<button class="lo" data-l="${k}">${flag(k)}${LANGS[k]}</button>`).join("");
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;renderLang();busy=true;twalk(document.body);busy=false;mo.takeRecords();
+}
+function langMenu(open){$("#lp").classList.toggle("open",open);$("#lb").setAttribute("aria-expanded",open)}
+$("#lb").onclick=e=>{e.stopPropagation();langMenu(!$("#lp").classList.contains("open"))};
+$("#ll").onclick=e=>{const b=e.target.closest("[data-l]");if(b){setLang(b.dataset.l);langMenu(false)}};
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))langMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")langMenu(false)});
+setLang(lang);
+
+shield().then(boot);
+</script>
+</body>
+</html>
