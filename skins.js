@@ -1,6 +1,6 @@
 // Skin changer API. Writes the same MariaDB tables the WeaponPaints plugin reads on the game server
 // (wp_player_skins / _knife / _gloves / _agents / _music / _pins), so a choice made here is what the
-// player gets in game. After a change the page asks /api/skins/apply, which runs "wp_refresh <steamid64>"
+// player gets in game. After a change the page asks /api/skins/apply, which runs "css_skins_refresh <steamid64>"
 // over RCON so the skins appear without reconnecting.
 //
 // Settings (environment variables, never in code):
@@ -250,8 +250,9 @@ function skinsRouter() {
     catch (e) { fail(res, e); }
   });
 
-  // "wp_refresh <steamid64>" on the game server: WeaponPaints reloads this player's choice from the database
-  // and re-gives weapons, gloves and agent. Only works while the player is on the server and a round is running.
+  // "css_skins_refresh <steamid64>" (BlazeCore 0.20.1+) on the game server: runs WeaponPaints' wp_refresh twice
+  // (one pass only loads the new choice, the second puts it on) and removes extra knives.
+  // Only works while the player is on the server and a round is running.
   const lastApply = new Map();
   r.post("/apply", async (req, res) => {
     if (!rconCfg) return res.status(503).json({ error: "rcon" });
@@ -259,7 +260,7 @@ function skinsRouter() {
     if (now - (lastApply.get(sid) || 0) < 5000) return res.status(429).json({ error: "wait" });
     lastApply.set(sid, now);
     if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: "steamid" });
-    try { await rcon(rconCfg.host, rconCfg.port, rconCfg.password, `wp_refresh ${sid}`); res.json({ ok: true }); }
+    try { await rcon(rconCfg.host, rconCfg.port, rconCfg.password, `css_skins_refresh ${sid}`); res.json({ ok: true }); }
     catch (e) { console.error("skins apply:", e.message); res.status(502).json({ error: "rcon" }); }
   });
   setInterval(() => { const t = Date.now(); for (const [k, v] of lastApply) if (t - v > 60000) lastApply.delete(k); }, 60000).unref();
