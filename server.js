@@ -8,6 +8,7 @@ const crypto = require("crypto");
 const path = require("path");
 const { a2sInfo } = require("./query");
 const { saveUser, getUser, credit, community } = require("./db");
+const { skinsRouter } = require("./skins");
 const SteamStrategy = require("passport-steam").Strategy;
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -136,6 +137,8 @@ app.get("/api/servers", async (req, res) => {
   res.json(srvCache.data); // кэш 10 секунд, чтобы не нагружать игровой сервер
 });
 app.get("/api/community", (req, res) => res.json(community()));
+// --- Скинченджер: скины для игры (таблицы WeaponPaints в базе игрового сервера), см. skins.js ---
+app.use("/api/skins", skinsRouter());
 app.post("/api/topup", (req, res) => {
   if (!req.user) return res.status(401).json({ error: "login" });
   const amount = Number((req.body || {}).amount);

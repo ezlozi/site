@@ -193,6 +193,110 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:900px){.tn{order:5;width:100%;margin:0;overflow-x:auto}.chip{display:none}}
 @media(max-width:640px){.wrap{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.bal small{display:none}.logo span{display:none}.srow .pill{display:none}}
 @media(prefers-reduced-motion:reduce){.live i{animation:none}#shield{transition:none}}
+/* ===== Скинченджер ===== */
+.sk{--side:#6f9be0}
+.sk.t{--side:#e0a43a}
+.sk-hd{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.sk-hd h2{margin:0 0 4px;font-size:32px}
+.sk-hd p{margin:0;color:var(--mute);max-width:560px}
+.sk-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sk-sw{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.sk-sw button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.sk-sw button:hover{color:var(--text)}
+.sk-sw button[aria-pressed="true"]{background:var(--side);color:#0b0b0c}
+.sk-sw i{width:8px;height:8px;border-radius:50%;background:currentColor;font-style:normal}
+.sk-ib{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sk-ib:hover{border-color:var(--side)}
+.sk-ib.warn{color:var(--red);border-color:#4a2626}
+.sk-ib svg{width:16px;height:16px}
+.sk-note{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--side);border-radius:12px;padding:11px 16px;margin-bottom:22px;color:var(--mute);font-size:14px}
+.sk-note b{color:var(--text);font-weight:600}
+.sk-note .sk-ib{margin-left:auto;padding:7px 12px;flex:none}
+.sk-top{display:grid;grid-template-columns:minmax(230px,1.15fr) repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.sk-slot{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);font:inherit;text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center;min-height:124px;overflow:hidden;transition:border-color .2s}
+.sk-slot:hover{border-color:var(--side)}
+.sk-slot .pic{width:116px;height:88px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--panel2)}
+.sk-slot .pic img{max-width:104px;max-height:80px;object-fit:contain}
+.sk-slot .ph{width:40px;height:40px;color:#3a3a42}
+.sk-ag .ph{width:96px;height:96px}
+.sk-slot small{color:var(--mute);display:block;font-size:13px}
+.sk-slot b{display:block;font-size:16px;line-height:1.3;margin:2px 0}
+.sk-slot .act{color:var(--side);font-size:13px;font-weight:600}
+.sk-slot.dim b{color:var(--mute);font-weight:500}
+.sk-ag{grid-row:span 2;flex-direction:column;align-items:stretch;justify-content:space-between;background:linear-gradient(180deg,color-mix(in srgb,var(--side) 18%,var(--panel)),var(--panel) 72%)}
+.sk-ag .pic{width:100%;height:230px;background:none}
+.sk-ag .pic img{max-width:100%;max-height:230px}
+.sk-lock{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;color:#ffd36b}
+.sk-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.sk-bar .q{margin:0;max-width:300px}
+.sk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sk-chips button{border:1px solid var(--line);background:none;color:var(--mute);border-radius:20px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sk-chips button:hover{color:var(--text)}
+.sk-chips button[aria-pressed="true"]{background:var(--panel2);color:var(--text);border-color:var(--side)}
+.sk-sec{margin-top:24px}
+.sk-sec h3{margin:0 0 12px;font-size:19px;display:flex;align-items:baseline;gap:10px}
+.sk-sec h3 span{color:var(--mute);font-size:14px;font-weight:500}
+.sk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:12px}
+.sk-c{--r:#3a3a40;position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 15px;color:var(--text);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.sk-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--r)}
+.sk-c:hover{border-color:var(--side)}
+.sk-c .wn{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--mute);font-size:13px;min-height:20px}
+.sk-c .wn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-c .bd{display:flex;gap:4px;flex:none}
+.sk-c .im{height:108px;display:grid;place-items:center;margin:6px 0 8px;background:radial-gradient(58% 46% at 50% 88%,color-mix(in srgb,var(--r) 42%,transparent),transparent 72%)}
+.sk-c .im img{max-width:100%;max-height:100px;object-fit:contain}
+.sk-c b{font-size:15px;line-height:1.25;min-height:2.5em;font-weight:600}
+.sk-c.e{border-style:dashed;background:none}
+.sk-c.e::after{display:none}
+.sk-c.e .im{background:none}
+.sk-c.e .im img{opacity:.22;filter:grayscale(1)}
+.sk-c.e b{color:var(--mute);font-weight:500}
+.sk-c.e:hover b{color:var(--side)}
+.bdg{font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:5px;background:var(--panel2);color:var(--text)}
+.bdg.st{color:#ff8a3d}
+.sk-empty{color:var(--mute);padding:30px 0;text-align:center}
+/* модальное окно выбора */
+.sk-md{width:min(1100px,100%);padding:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;height:min(760px,92vh);max-height:none;overflow:hidden}
+.sk-md.one{grid-template-columns:minmax(0,1fr);width:min(900px,100%)}
+.sk-pk{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.sk-pkh{padding:20px 22px 14px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
+.sk-pkh h3{margin:0;font-size:22px;padding-right:36px}
+.sk-pkh .q{margin:0;max-width:none}
+.sk-pkh .sk-back{align-self:flex-start;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;padding:0}
+.sk-pkh .sk-back:hover{color:var(--text)}
+.sk-tg{overflow:auto;padding:16px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;align-content:start;grid-auto-rows:max-content}
+.sk-tl{--r:#3a3a40;position:relative;display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;color:var(--text);font:inherit;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;overflow:hidden}
+.sk-tl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--r)}
+.sk-tl:hover{border-color:var(--side)}
+.sk-tl.on{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.sk-tl[disabled]{opacity:.45;cursor:not-allowed}
+.sk-tl .im{height:78px;display:grid;place-items:center}
+.sk-tl img{max-width:100%;max-height:74px;object-fit:contain}
+.sk-tl .none{width:44px;height:44px;border-radius:50%;border:2px dashed var(--line)}
+.sk-dt{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:22px;gap:14px;background:var(--bg)}
+.sk-pv{--r:#3a3a40;height:190px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(60% 50% at 50% 85%,color-mix(in srgb,var(--r) 45%,transparent),transparent 72%),var(--panel)}
+.sk-pv img{max-width:92%;max-height:170px;object-fit:contain}
+.sk-dt h4{margin:0;font-size:20px;line-height:1.25}
+.sk-dt .rn{font-size:13px;font-weight:600}
+.sk-f{display:flex;flex-direction:column;gap:8px}
+.sk-f>span{color:var(--mute);font-size:13px;display:flex;justify-content:space-between}
+.sk-f>span b{color:var(--text);font-weight:600}
+.sk-wr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sk-wr button,.sk-tm button{border:1px solid var(--line);background:var(--panel2);color:var(--mute);border-radius:8px;padding:8px 0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sk-wr button[aria-pressed="true"],.sk-tm button[aria-pressed="true"]{border-color:var(--or);color:var(--text)}
+.sk-wr button[disabled]{opacity:.35;cursor:not-allowed}
+.sk-tm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sk-dt input[type=range]{width:100%;accent-color:var(--or)}
+.sk-dt .q{max-width:none;margin:0}
+.sk-chk{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+.sk-chk input{width:18px;height:18px;accent-color:var(--or)}
+.sk-dt .btn{width:100%}
+.sk-dt .rm{background:none;border:0;color:var(--red);font:inherit;font-size:14px;cursor:pointer;padding:4px}
+@media(max-width:1000px){.sk-top{grid-template-columns:1fr 1fr}.sk-ag{grid-column:span 2;grid-row:auto}.sk-ag .pic{height:180px}.sk-ag .pic img{max-height:180px}}
+@media(max-width:760px){.sk-md{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:94vh}.sk-pk{border-right:0;border-bottom:1px solid var(--line)}.sk-dt{max-height:46vh}.sk-pv{height:120px}.sk-pv img{max-height:110px}}
+@media(max-width:560px){.sk-top{grid-template-columns:1fr}.sk-ag{grid-column:auto}.sk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-slot:not(.sk-ag) .pic{width:84px;height:66px}.sk-slot:not(.sk-ag) .pic img{max-width:76px;max-height:60px}}
+@media(prefers-reduced-motion:reduce){.sk-sw button,.sk-slot,.sk-c{transition:none}}
+.sk-md .x{z-index:2}
 </style>
 </head>
 <body>
@@ -210,7 +314,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   <a class="sb" href="https://t.me/cs_blaze" title="Telegram" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.5 10.8l6.2 2.3 2.3 6.4 3.3-4.4 5.1 3.8z"/></svg></a>
   <a class="sb" href="https://discord.gg/ZXDCPrT4SK" title="Discord" aria-label="Discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 6c2-1 4-1.5 7-1.5S17 5 19 6l1.5 11c-2 1.5-4 2.3-8.5 2.3S5.5 18.5 3.5 17z"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/></svg></a>
   <div class="chip"><span><i></i><b id="onl">0</b></span><span class="sep"></span><span id="srvc">1/1</span></div>
-  <nav class="tn"><a href="#stats" data-v="stats">Статистика</a><a href="#shop" data-v="shop">Магазин</a><a href="#perks" data-v="perks">Привилегии</a><a href="#bans" data-v="bans">Баны</a><a href="#rules" data-v="rules">Правила</a></nav>
+  <nav class="tn"><a href="#stats" data-v="stats">Статистика</a><a href="#shop" data-v="shop">Магазин</a><a href="#skins" data-v="skins">Скинченджер</a><a href="#perks" data-v="perks">Привилегии</a><a href="#bans" data-v="bans">Баны</a><a href="#rules" data-v="rules">Правила</a></nav>
   <div class="tr">
     <div class="lang">
       <button class="lb" id="lb" aria-haspopup="true" aria-expanded="false" aria-label="Язык"><span id="lf"></span></button>
@@ -249,6 +353,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="view" id="v-inventory" hidden></div>
   <div class="view" id="v-bonus" hidden></div>
   <div class="view" id="v-privacy" hidden></div>
+  <div class="view" id="v-skins" hidden></div>
 
 </main>
 <footer>
@@ -436,7 +541,7 @@ function renderPrivacy(){
   V("privacy").innerHTML=H("Политика конфиденциальности","Как CS-BLAZE обрабатывает ваши данные")+S.map(x=>`<div class="panel it" style="margin-bottom:14px"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("")
    +`<div class="panel it"><h3>Контакты</h3><p>По вопросам данных пишите нам: <a class="lk" href="https://t.me/cs_blaze" target="_blank" rel="noopener">t.me/cs_blaze</a></p></div>`;
 }
-const VIEWS={home:null,privacy:renderPrivacy,shop:renderShop,perks:renderPerks,stats:renderStats,bans:renderBans,rules:renderRules,profile:renderProfile,inventory:renderInventory,bonus:renderBonus};
+const VIEWS={home:null,privacy:renderPrivacy,shop:renderShop,perks:renderPerks,stats:renderStats,bans:renderBans,rules:renderRules,profile:renderProfile,inventory:renderInventory,bonus:renderBonus,skins:renderSkins};
 function route(keep){
   let k=location.hash.slice(1);if(!(k in VIEWS))k="home";
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+k);
@@ -461,6 +566,7 @@ function renderAuth(){
       <div class="who">${avatarHTML(user,"av44")}<div><b>${esc(user.name)}</b><br><a class="lk" href="#profile">Перейти в профиль</a></div></div>
       <a class="mi vip" href="#perks">${IC("M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z")}Получить VIP</a>
       <a class="mi" href="#profile">${IC("M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6")}Профиль</a>
+      <a class="mi" href="#skins">${IC("M3 14l8-8h6l2-2 2 2-2 2v4l-8 8M7 18l-3 3")}Скинченджер</a>
       <a class="mi" href="#inventory">${IC("M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10")}Инвентарь</a>
       <a class="mi" href="#bonus">${IC("M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 7 4 8 6M12 7c2-4 5-3 4-1")}Бонусы</a>
       <button class="mi" id="mtop">${IC("M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2zM3 7l2-3h12M17 13h2")}Пополнить баланс</button>
@@ -595,9 +701,341 @@ $("#tpgo").onclick=async()=>{
   }finally{$("#tpgo").disabled=false}
 };
 
+// ===== Скинченджер: скины, нож, перчатки, агенты, музыка и значки для сервера (API: /api/skins, см. skins.js) =====
+const SK={cat:null,lo:null,side:3,q:"",grp:"all",vip:false,demo:true,rcon:false,applyT:0,arm:null,bound:false};
+const SKG=[["all","Все"],["pistols","Пистолеты"],["smg","Пистолеты-пулемёты"],["rifles","Винтовки"],["snipers","Снайперские"],["heavy","Тяжёлое"],["other","Другое"]];
+const SKW=[["FN",0.01,0,0.07],["MW",0.1,0.07,0.15],["FT",0.25,0.15,0.38],["WW",0.4,0.38,0.45],["BS",0.6,0.45,1]];
+const skImg=f=>f?(/^https?:/.test(f)?f:SK.cat.img+f):"logo.png";
+const skWear=w=>(SKW.find(x=>w<x[3])||SKW[4])[0];
+const skRar=row=>row&&row[3]!==undefined?SK.cat.rarities[row[3]]:null;
+const skTeam=()=>SK.lo[SK.side];
+const skOther=()=>SK.side===3?2:3;
+const skSideName=s=>s===3?"CT":"T";
+const SKI={
+  copy:IC("M9 9h11v11H9zM5 15H4V4h11v1"),
+  reset:IC("M4 4v6h6M4.5 15a8 8 0 102-8.5L4 10"),
+  play:IC("M7 4l13 8-13 8z"),
+};
+async function skApi(p,body){
+  const r=await fetch(API+"/api/skins/"+p,body?{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{credentials:"include"});
+  if(!r.ok){let e=String(r.status);try{e=(await r.json()).error||e}catch(x){}throw new Error(e)}
+  return r.json();
+}
+const skErr=e=>({vip:"Агенты доступны только VIP",login:"Войдите через Steam",wait:"Подождите пару секунд",rcon:"Сервер не ответил. Зайдите на сервер и попробуйте ещё раз"}[e.message]||"Не удалось сохранить. Попробуйте ещё раз");
+
+async function renderSkins(){
+  if(needLogin("skins","Скинченджер"))return;
+  const v=V("skins");
+  if(!SK.lo)v.innerHTML=H("Скинченджер","Загружаем ваши скины…");
+  try{
+    const [cat,lo]=await Promise.all([SK.cat||fetch(API+"/api/skins/catalog",{credentials:"include"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),skApi("loadout")]);
+    SK.cat=cat;SK.lo=lo.teams;SK.vip=lo.vip;SK.demo=lo.demo;SK.rcon=lo.rcon;
+  }catch(e){
+    v.innerHTML=H("Скинченджер","Скины для сервера CS-BLAZE")+`<div class="panel it"><h3>Не удалось загрузить скины</h3><p>Проверьте соединение и обновите страницу.</p><div><button class="btn play sm" id="sk-rt">Обновить</button></div></div>`;
+    $("#sk-rt").onclick=renderSkins;return;
+  }
+  if(!SK.bound){SK.bound=true;v.addEventListener("click",skClick);v.addEventListener("input",skInput)}
+  skDraw();
+}
+
+const SKP={"sk-ag":"M12 3a4 4 0 110 8 4 4 0 010-8zM5 21c0-4 3-7 7-7s7 3 7 7","sk-kn":"M4 20L15 9l3-5 2 2-5 3L4 20zM13 11l2 2","sk-gl":"M7 21v-8L5 9V5h2v5h1V3h2v7h1V3h2v7h1V5h2v8l-2 4v4z","sk-mu":"M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z","sk-pn":"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"};
+function skSlot(cls,label,name,img,act,extra){
+  const k=cls.split(" ")[0],pic=img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="${SKP[k]}"/></svg>`;
+  return `<button class="sk-slot ${cls}" data-sl="${k}">${extra||""}<div class="pic">${pic}</div><div><small>${label}</small><b>${esc(name)}</b><span class="act">${act}</span></div></button>`;
+}
+function skTop(){
+  const t=skTeam(),c=SK.cat;
+  const ag=t.agent&&c.agents[SK.side].find(a=>a[0]===t.agent);
+  const kn=t.knife&&c.knives.find(k=>k.cls===t.knife);
+  const kns=kn&&t.skins[kn.def],knr=kns&&kn.skins.find(s=>s[0]===kns.paint);
+  const gl=t.glove&&c.gloves.find(g=>g.def===t.glove);
+  const gls=gl&&t.skins[gl.def],glr=gls&&gl.skins.find(s=>s[0]===gls.paint);
+  const mu=t.music&&c.music.find(m=>m[0]===t.music);
+  const pn=t.pin&&c.pins.find(p=>p[0]===t.pin);
+  return `<div class="sk-top">
+    ${skSlot("sk-ag"+(ag?"":" dim"),"Агент",ag?ag[1]:"Стандартный агент",ag?skImg(ag[2]):"",ag?"Сменить агента":"Выбрать агента",SK.vip?"":`<span class="sk-lock">VIP</span>`)}
+    ${skSlot("sk-kn"+(kn?"":" dim"),"Нож",kn?(knr?kn.name+" | "+knr[1]:kn.name):"Стандартный нож",kn?skImg(knr?knr[2]:kn.img):"",kn?"Сменить нож":"Выбрать нож")}
+    ${skSlot("sk-gl"+(gl?"":" dim"),"Перчатки",gl?(glr?gl.name+" | "+glr[1]:gl.name):"Стандартные перчатки",gl?skImg(glr?glr[2]:gl.img):"",gl?"Сменить перчатки":"Выбрать перчатки")}
+    ${skSlot("sk-mu"+(mu?"":" dim"),"Набор музыки",mu?mu[1]:"Без набора",mu?skImg(mu[2]):"",mu?"Сменить музыку":"Выбрать музыку")}
+    ${skSlot("sk-pn"+(pn?"":" dim"),"Значок",pn?pn[1]:"Без значка",pn?skImg(pn[2]):"",pn?"Сменить значок":"Выбрать значок")}
+  </div>`;
+}
+function skCard(w){
+  const s=skTeam().skins[w.def],row=s&&w.skins.find(x=>x[0]===s.paint);
+  if(!row)return `<button class="sk-c e" data-w="${w.def}"><div class="wn"><span>${esc(w.name)}</span></div><div class="im"><img src="${esc(skImg(w.img))}" alt="" loading="lazy"></div><b>Добавить скин</b></button>`;
+  const r=skRar(row);
+  return `<button class="sk-c" data-w="${w.def}" style="--r:${r?r[1]:"#3a3a40"}"><div class="wn"><span>${esc(w.name)}</span><span class="bd">${s.stattrak?`<span class="bdg st">ST</span>`:""}<span class="bdg" title="${s.wear.toFixed(3)}">${skWear(s.wear)}</span></span></div><div class="im"><img src="${esc(skImg(row[2]))}" alt="" loading="lazy"></div><b>${esc(s.nametag?"«"+s.nametag+"»":row[1])}</b></button>`;
+}
+function skGrid(){
+  const q=SK.q.trim().toLowerCase();
+  const list=SK.cat.weapons.filter(w=>(!w.team||w.team===SK.side)&&(SK.grp==="all"||w.group===SK.grp)&&(!q||w.name.toLowerCase().includes(q)||w.skins.some(s=>s[1].toLowerCase().includes(q))));
+  if(!list.length)return `<p class="sk-empty">Ничего не найдено. Попробуйте другое название.</p>`;
+  return SKG.slice(1).map(([g,n])=>{const ws=list.filter(w=>w.group===g);return ws.length?`<section class="sk-sec"><h3>${n}<span>${ws.length}</span></h3><div class="sk-g">${ws.map(skCard).join("")}</div></section>`:""}).join("");
+}
+function skDraw(){
+  const v=V("skins"),o=skSideName(skOther());
+  v.innerHTML=`<div class="sk ${SK.side===2?"t":""}">
+    <div class="sk-hd"><div><h2 class="h fire">Скинченджер</h2><p>Выберите скины для каждой команды. Они появятся у вас на сервере CS-BLAZE.</p></div>
+      <div class="sk-ctl">
+        <div class="sk-sw" role="group" aria-label="Команда"><button data-side="3" aria-pressed="${SK.side===3}"><i></i>CT</button><button data-side="2" aria-pressed="${SK.side===2}"><i></i>T</button></div>
+        <button class="sk-ib" data-a="copy" title="Заменит скины команды ${o}">${SKI.copy}<span>${SK.arm==="copy"?"Нажмите ещё раз":"Скопировать на "+o}</span></button>
+        <button class="sk-ib warn" data-a="reset">${SKI.reset}<span>${SK.arm==="reset"?"Нажмите ещё раз":"Сбросить всё"}</span></button>
+      </div></div>
+    ${SK.demo?`<div class="sk-note"><span><b>Демо-режим.</b> База сервера не подключена, выбор не попадёт в игру.</span></div>`
+      :SK.rcon?`<div class="sk-note"><span>Изменения применяются сразу, если вы на сервере. Иначе при следующем входе.</span><button class="sk-ib" data-a="apply">${SKI.play}<span>Применить в игре</span></button></div>`
+      :`<div class="sk-note"><span>Изменения появятся при следующем входе на сервер или после команды <b>!wp</b> в чате.</span></div>`}
+    ${skTop()}
+    <div class="sk-bar"><input class="q" id="sk-q" type="search" placeholder="Поиск оружия или скина" aria-label="Поиск оружия или скина" value="${esc(SK.q)}">
+      <div class="sk-chips" role="group" aria-label="Категория">${SKG.filter(([g])=>g==="all"||SK.cat.weapons.some(w=>w.group===g)).map(([g,n])=>`<button data-g="${g}" aria-pressed="${SK.grp===g}">${n}</button>`).join("")}</div></div>
+    <div id="sk-grid">${skGrid()}</div>
+  </div>`;
+}
+function skInput(e){if(e.target.id==="sk-q"){SK.q=e.target.value;$("#sk-grid").innerHTML=skGrid()}}
+async function skClick(e){
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.side){SK.side=Number(b.dataset.side);SK.arm=null;skDraw();return}
+  if(b.dataset.g){SK.grp=b.dataset.g;skDraw();return}
+  if(b.dataset.w){const def=Number(b.dataset.w);skEditor("weapon",SK.cat.weapons.find(w=>w.def===def));return}
+  const sl=b.dataset.sl;
+  if(sl==="sk-ag")return skAgents();
+  if(sl==="sk-kn")return skModels("knife");
+  if(sl==="sk-gl")return skModels("glove");
+  if(sl==="sk-mu")return skList("music");
+  if(sl==="sk-pn")return skList("pin");
+  const a=b.dataset.a;
+  if(a==="apply")return skApply(true);
+  if(a==="copy"||a==="reset"){
+    if(SK.arm!==a){SK.arm=a;skDraw();clearTimeout(SK.armT);SK.armT=setTimeout(()=>{SK.arm=null;if(location.hash==="#skins")skDraw()},3500);return}
+    SK.arm=null;
+    try{
+      const d=a==="copy"?await skApi("copy",{from:SK.side}):await skApi("reset",{team:SK.side});
+      SK.lo=d.teams;skDraw();skApply();
+      toast(a==="copy"?"Скины скопированы на "+skSideName(skOther()):"Скины команды сброшены");
+    }catch(x){toast(skErr(x))}
+  }
+}
+// Отправить "wp_refresh" на сервер через пару секунд после последнего изменения
+function skApply(now){
+  if(!SK.rcon)return;
+  clearTimeout(SK.applyT);
+  SK.applyT=setTimeout(async()=>{try{await skApi("apply",{});if(now)toast("Отправлено на сервер")}catch(x){if(now)toast(skErr(x))}},now?0:2500);
+}
+async function skSave(body,msg){
+  const d=await skApi("set",body);SK.lo=d.teams;skDraw();skApply();toast(msg||"Сохранено");
+}
+
+// ---------- окно выбора ----------
+function skModal(html,one){
+  let ov=$("#skov");
+  if(!ov){
+    ov=document.createElement("div");ov.className="ov";ov.id="skov";
+    ov.innerHTML=`<div class="md sk-md" role="dialog" aria-modal="true" aria-label="Выбор скина"><button class="x" aria-label="Закрыть">×</button><div class="sk-in" style="display:contents"></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest(".x"))skClose()});
+    addEventListener("keydown",e=>{if(e.key==="Escape")skClose()});
+  }
+  ov.querySelector(".sk-md").classList.toggle("one",!!one);
+  ov.querySelector(".sk-in").innerHTML=html;ov.classList.add("show");
+  return ov;
+}
+function skClose(){const o=$("#skov");if(o)o.classList.remove("show")}
+const skTile=(id,name,img,row,on,dis)=>{const r=skRar(row);return `<button class="sk-tl ${on?"on":""}" data-id="${esc(id)}" ${r?`style="--r:${r[1]}"`:""} ${dis?"disabled":""}><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="none"></span>`}</div><span>${esc(name)}</span></button>`};
+function skFilter(ov,sel){
+  const inp=ov.querySelector(".sk-pkh .q");if(!inp)return;
+  inp.oninput=()=>{const q=inp.value.trim().toLowerCase();ov.querySelectorAll(sel).forEach(t=>t.hidden=q&&!t.textContent.toLowerCase().includes(q))};
+  setTimeout(()=>inp.focus({preventScroll:true}),30);
+}
+
+// Список без настроек: агенты, музыка, значки (сохраняется сразу для выбранной команды)
+function skAgents(){
+  const t=skTeam(),list=SK.cat.agents[SK.side],lock=!SK.vip;
+  const ov=skModal(`<div class="sk-pk"><div class="sk-pkh"><h3>Агент для ${skSideName(SK.side)}</h3>${lock?`<div class="sk-note" style="margin:0"><span><b>Агенты доступны только VIP.</b> Получите VIP в магазине или командой !viptest на сервере.</span></div>`:""}<input class="q" type="search" placeholder="Поиск агента" aria-label="Поиск агента"></div>
+    <div class="sk-tg">${skTile("","Стандартный агент","",null,!t.agent,lock)}${list.map(a=>skTile(a[0],a[1],skImg(a[2]),null,t.agent===a[0],lock)).join("")}</div></div>`,true);
+  skFilter(ov,".sk-tl");
+  ov.querySelector(".sk-tg").onclick=async e=>{const b=e.target.closest(".sk-tl");if(!b||b.disabled)return;
+    try{await skSave({kind:"agent",team:SK.side,model:b.dataset.id},"Агент сохранён");skClose()}catch(x){toast(skErr(x))}};
+}
+function skList(kind){
+  const t=skTeam(),mu=kind==="music",list=mu?SK.cat.music:SK.cat.pins,cur=mu?t.music:t.pin;
+  const ov=skModal(`<div class="sk-pk"><div class="sk-pkh"><h3>${mu?"Набор музыки":"Значок"} для ${skSideName(SK.side)}</h3><input class="q" type="search" placeholder="${mu?"Поиск набора музыки":"Поиск значка"}" aria-label="Поиск"></div>
+    <div class="sk-tg">${skTile(0,mu?"Без набора":"Без значка","",null,!cur)}${list.map(x=>skTile(x[0],x[1],skImg(x[2]),null,cur===x[0])).join("")}</div></div>`,true);
+  skFilter(ov,".sk-tl");
+  ov.querySelector(".sk-tg").onclick=async e=>{const b=e.target.closest(".sk-tl");if(!b)return;
+    try{await skSave({kind,team:SK.side,id:Number(b.dataset.id)});skClose()}catch(x){toast(skErr(x))}};
+}
+// Нож или перчатки: сначала модель, потом скин
+function skModels(kind){
+  const t=skTeam(),kn=kind==="knife",list=kn?SK.cat.knives:SK.cat.gloves;
+  const cur=kn?(list.find(k=>k.cls===t.knife)||{}).def:t.glove;
+  const ov=skModal(`<div class="sk-pk"><div class="sk-pkh"><h3>${kn?"Нож":"Перчатки"} для ${skSideName(SK.side)}</h3><input class="q" type="search" placeholder="${kn?"Поиск ножа":"Поиск перчаток"}" aria-label="Поиск"></div>
+    <div class="sk-tg">${skTile(0,kn?"Стандартный нож":"Стандартные перчатки","",null,!cur)}${list.map(x=>{const s=t.skins[x.def],row=s&&x.skins.find(r=>r[0]===s.paint);return skTile(x.def,x.name,skImg(row?row[2]:x.img),null,cur===x.def)}).join("")}</div></div>`,true);
+  skFilter(ov,".sk-tl");
+  ov.querySelector(".sk-tg").onclick=async e=>{const b=e.target.closest(".sk-tl");if(!b)return;const def=Number(b.dataset.id);
+    if(!def){try{await skSave(kn?{kind:"knife",team:SK.side,knife:""}:{kind:"glove",team:SK.side,def:0,paint:0});skClose()}catch(x){toast(skErr(x))}return}
+    skEditor(kind,list.find(x=>x.def===def),true)};
+}
+
+// Редактор скина: сетка скинов слева, превью и настройки справа
+function skEditor(kind,item,back){
+  const glove=kind==="glove",s=skTeam().skins[item.def];
+  const ed={kind,item,paint:s?s.paint:(glove?item.skins[0][0]:0),wear:s?s.wear:0.01,seed:s?s.seed:0,st:s?s.stattrak:false,nt:s?s.nametag:"",team:SK.side};
+  const ov=skModal(`<div class="sk-pk"><div class="sk-pkh">${back?`<button class="sk-back" data-back="1">‹ Назад</button>`:""}<h3>${esc(item.name)}</h3><input class="q" type="search" placeholder="Поиск скина" aria-label="Поиск скина"></div>
+    <div class="sk-tg">${glove?"":skTile(0,"Без скина",skImg(item.img),null,!ed.paint)}${item.skins.map(r=>skTile(r[0],r[1],skImg(r[2]),r,ed.paint===r[0])).join("")}</div></div><div class="sk-dt" id="sk-dt"></div>`);
+  skFilter(ov,".sk-tl");
+  const back1=ov.querySelector("[data-back]");if(back1)back1.onclick=()=>skModels(kind);
+  const draw=()=>{
+    const row=item.skins.find(r=>r[0]===ed.paint),r=skRar(row),min=row&&row[4]!==undefined?row[4]:0,max=row&&row[5]!==undefined?row[5]:1;
+    ed.wear=Math.min(max,Math.max(min,ed.wear));
+    const has=!!skTeam().skins[item.def]||(kind==="knife"&&skTeam().knife===item.cls)||(glove&&skTeam().glove===item.def);
+    $("#sk-dt").innerHTML=`<div class="sk-pv" style="--r:${r?r[1]:"#3a3a40"}"><img src="${esc(skImg(row?row[2]:item.img))}" alt=""></div>
+      <div><h4>${esc(row?row[1]:"Без скина")}</h4>${r?`<span class="rn" style="color:${r[1]}">${r[0]}</span>`:""}</div>
+      ${row?`<div class="sk-f"><span>Износ<b>${skWear(ed.wear)} · ${ed.wear.toFixed(3)}</b></span>
+        <div class="sk-wr">${SKW.map(w=>`<button data-wr="${w[1]}" aria-pressed="${skWear(ed.wear)===w[0]}" ${w[3]<=min||w[2]>=max?"disabled":""}>${w[0]}</button>`).join("")}</div>
+        <input type="range" id="sk-wear" min="${min}" max="${max}" step="0.001" value="${ed.wear}" aria-label="Износ"></div>
+      <label class="sk-f"><span>Паттерн (seed)<b>0–1000</b></span><input class="q" id="sk-seed" type="number" min="0" max="1000" value="${ed.seed}"></label>
+      ${glove?"":`<label class="sk-chk"><input type="checkbox" id="sk-st" ${ed.st?"checked":""}>StatTrak™</label>
+      <label class="sk-f"><span>Именная бирка<b>до 20 символов</b></span><input class="q" id="sk-nt" maxlength="20" value="${esc(ed.nt)}" placeholder="Без бирки"></label>`}`:""}
+      <div class="sk-f"><span>Сохранить для</span><div class="sk-tm">${[[3,"CT"],[2,"T"],[0,"Обеих"]].map(([v,n])=>`<button data-tm="${v}" aria-pressed="${ed.team===v}">${n}</button>`).join("")}</div></div>
+      <button class="btn play" id="sk-save">Сохранить</button>
+      ${has?`<button class="rm" id="sk-rm">${kind==="knife"?"Вернуть стандартный нож":glove?"Вернуть стандартные перчатки":"Убрать скин"}</button>`:""}`;
+  };
+  draw();
+  ov.querySelector(".sk-tg").onclick=e=>{const b=e.target.closest(".sk-tl");if(!b)return;ed.paint=Number(b.dataset.id);ov.querySelectorAll(".sk-tg .sk-tl").forEach(t=>t.classList.toggle("on",t===b));draw()};
+  const dt=$("#sk-dt");
+  dt.oninput=e=>{const id=e.target.id;
+    if(id==="sk-wear"){ed.wear=Number(e.target.value);const sp=dt.querySelector(".sk-f>span b");if(sp)sp.textContent=skWear(ed.wear)+" · "+ed.wear.toFixed(3);dt.querySelectorAll("[data-wr]").forEach(x=>x.setAttribute("aria-pressed",skWear(Number(x.dataset.wr))===skWear(ed.wear)))}
+    if(id==="sk-seed")ed.seed=Math.min(1000,Math.max(0,parseInt(e.target.value)||0));
+    if(id==="sk-st")ed.st=e.target.checked;
+    if(id==="sk-nt")ed.nt=e.target.value;};
+  dt.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.wr){ed.wear=Number(b.dataset.wr);draw();return}
+    if(b.dataset.tm!==undefined){ed.team=Number(b.dataset.tm);draw();return}
+    const skin={kind:"skin",team:ed.team,def:item.def,paint:ed.paint,wear:ed.wear,seed:ed.seed,stattrak:ed.st,nametag:ed.nt};
+    b.disabled=true;
+    try{
+      if(b.id==="sk-save"){
+        if(kind==="glove")await skSave({kind:"glove",team:ed.team,def:item.def,paint:ed.paint},"Перчатки сохранены");
+        else if(kind==="knife"){await skApi("set",{kind:"knife",team:ed.team,knife:item.cls});await skSave(skin,"Нож сохранён")}
+        else await skSave(skin,"Скин сохранён");
+        skClose();
+      }else if(b.id==="sk-rm"){
+        if(kind==="knife")await skSave({kind:"knife",team:ed.team,knife:""},"Стандартный нож");
+        else if(glove)await skSave({kind:"glove",team:ed.team,def:0,paint:0},"Стандартные перчатки");
+        else await skSave({...skin,paint:0},"Скин убран");
+        skClose();
+      }
+    }catch(x){toast(skErr(x))}finally{b.disabled=false}
+  };
+}
+
 // ===== Языки (RU по умолчанию, UK / EN / PL) =====
 const LANGS={uk:"Українська",en:"English",pl:"Polski"},IDX={uk:0,en:1,pl:2};
 const D={
+"Скинченджер":["Скінченджер", "Skin changer", "Skin changer"],
+"Все":["Усі", "All", "Wszystkie"],
+"Пистолеты":["Пістолети", "Pistols", "Pistolety"],
+"Пистолеты-пулемёты":["Пістолети-кулемети", "SMGs", "Pistolety maszynowe"],
+"Винтовки":["Гвинтівки", "Rifles", "Karabiny"],
+"Снайперские":["Снайперські", "Snipers", "Snajperki"],
+"Тяжёлое":["Важка зброя", "Heavy", "Ciężka"],
+"Другое":["Інше", "Other", "Inne"],
+"Агенты доступны только VIP":["Агенти доступні лише VIP", "Agents are VIP only", "Agenci tylko dla VIP"],
+"Подождите пару секунд":["Зачекайте кілька секунд", "Wait a couple of seconds", "Poczekaj kilka sekund"],
+"Сервер не ответил. Зайдите на сервер и попробуйте ещё раз":["Сервер не відповів. Зайдіть на сервер і спробуйте ще раз", "The server didn't answer. Join the server and try again", "Serwer nie odpowiedział. Wejdź na serwer i spróbuj ponownie"],
+"Не удалось сохранить. Попробуйте ещё раз":["Не вдалося зберегти. Спробуйте ще раз", "Couldn't save. Try again", "Nie udało się zapisać. Spróbuj ponownie"],
+"Загружаем ваши скины…":["Завантажуємо ваші скіни…", "Loading your skins…", "Wczytujemy twoje skiny…"],
+"Скины для сервера CS-BLAZE":["Скіни для сервера CS-BLAZE", "Skins for the CS-BLAZE server", "Skiny na serwer CS-BLAZE"],
+"Не удалось загрузить скины":["Не вдалося завантажити скіни", "Couldn't load skins", "Nie udało się wczytać skinów"],
+"Проверьте соединение и обновите страницу.":["Перевірте з’єднання та оновіть сторінку.", "Check your connection and reload the page.", "Sprawdź połączenie i odśwież stronę."],
+"Обновить":["Оновити", "Reload", "Odśwież"],
+"Агент":["Агент", "Agent", "Agent"],
+"Стандартный агент":["Стандартний агент", "Default agent", "Domyślny agent"],
+"Сменить агента":["Змінити агента", "Change agent", "Zmień agenta"],
+"Выбрать агента":["Обрати агента", "Choose agent", "Wybierz agenta"],
+"Нож":["Ніж", "Knife", "Nóż"],
+"Стандартный нож":["Стандартний ніж", "Default knife", "Domyślny nóż"],
+"Сменить нож":["Змінити ніж", "Change knife", "Zmień nóż"],
+"Выбрать нож":["Обрати ніж", "Choose knife", "Wybierz nóż"],
+"Перчатки":["Рукавиці", "Gloves", "Rękawice"],
+"Стандартные перчатки":["Стандартні рукавиці", "Default gloves", "Domyślne rękawice"],
+"Сменить перчатки":["Змінити рукавиці", "Change gloves", "Zmień rękawice"],
+"Выбрать перчатки":["Обрати рукавиці", "Choose gloves", "Wybierz rękawice"],
+"Набор музыки":["Набір музики", "Music kit", "Zestaw muzyki"],
+"Без набора":["Без набору", "No music kit", "Bez zestawu"],
+"Сменить музыку":["Змінити музику", "Change music", "Zmień muzykę"],
+"Выбрать музыку":["Обрати музику", "Choose music", "Wybierz muzykę"],
+"Значок":["Значок", "Pin", "Odznaka"],
+"Без значка":["Без значка", "No pin", "Bez odznaki"],
+"Сменить значок":["Змінити значок", "Change pin", "Zmień odznakę"],
+"Выбрать значок":["Обрати значок", "Choose pin", "Wybierz odznakę"],
+"Добавить скин":["Додати скін", "Add skin", "Dodaj skin"],
+"Ничего не найдено. Попробуйте другое название.":["Нічого не знайдено. Спробуйте іншу назву.", "Nothing found. Try another name.", "Nic nie znaleziono. Spróbuj innej nazwy."],
+"Выберите скины для каждой команды. Они появятся у вас на сервере CS-BLAZE.":["Оберіть скіни для кожної команди. Вони з’являться у вас на сервері CS-BLAZE.", "Pick skins for each team. You'll get them on the CS-BLAZE server.", "Wybierz skiny dla każdej drużyny. Dostaniesz je na serwerze CS-BLAZE."],
+"Команда":["Команда", "Team", "Drużyna"],
+"Нажмите ещё раз":["Натисніть ще раз", "Click again", "Kliknij ponownie"],
+"Сбросить всё":["Скинути все", "Reset all", "Zresetuj wszystko"],
+"Демо-режим.":["Демо-режим.", "Demo mode.", "Tryb demo."],
+"База сервера не подключена, выбор не попадёт в игру.":["База сервера не підключена, вибір не потрапить у гру.", "The server database isn't connected, your picks won't reach the game.", "Baza serwera nie jest podłączona, wybór nie trafi do gry."],
+"Изменения применяются сразу, если вы на сервере. Иначе при следующем входе.":["Зміни застосовуються одразу, якщо ви на сервері. Інакше під час наступного входу.", "Changes apply at once if you're on the server, otherwise next time you join.", "Zmiany działają od razu, jeśli jesteś na serwerze, inaczej przy następnym wejściu."],
+"Применить в игре":["Застосувати в грі", "Apply in game", "Zastosuj w grze"],
+"Изменения появятся при следующем входе на сервер или после команды":["Зміни з’являться під час наступного входу на сервер або після команди", "Changes show up next time you join the server or after the", "Zmiany pojawią się przy następnym wejściu na serwer lub po komendzie"],
+"в чате.":["у чаті.", "chat command.", "na czacie."],
+"Поиск оружия или скина":["Пошук зброї або скіна", "Search weapon or skin", "Szukaj broni lub skina"],
+"Категория":["Категорія", "Category", "Kategoria"],
+"Скины команды сброшены":["Скіни команди скинуто", "Team skins reset", "Skiny drużyny zresetowane"],
+"Отправлено на сервер":["Надіслано на сервер", "Sent to the server", "Wysłano na serwer"],
+"Сохранено":["Збережено", "Saved", "Zapisano"],
+"Выбор скина":["Вибір скіна", "Skin picker", "Wybór skina"],
+"Агенты доступны только VIP.":["Агенти доступні лише VIP.", "Agents are VIP only.", "Agenci tylko dla VIP."],
+"Получите VIP в магазине или командой !viptest на сервере.":["Отримайте VIP у магазині або командою !viptest на сервері.", "Get VIP in the shop or with !viptest on the server.", "Zdobądź VIP w sklepie lub komendą !viptest na serwerze."],
+"Поиск агента":["Пошук агента", "Search agent", "Szukaj agenta"],
+"Агент сохранён":["Агента збережено", "Agent saved", "Agent zapisany"],
+"Поиск набора музыки":["Пошук набору музики", "Search music kit", "Szukaj zestawu muzyki"],
+"Поиск значка":["Пошук значка", "Search pin", "Szukaj odznaki"],
+"Поиск":["Пошук", "Search", "Szukaj"],
+"Поиск ножа":["Пошук ножа", "Search knife", "Szukaj noża"],
+"Поиск перчаток":["Пошук рукавиць", "Search gloves", "Szukaj rękawic"],
+"‹ Назад":["‹ Назад", "‹ Back", "‹ Wstecz"],
+"Поиск скина":["Пошук скіна", "Search skin", "Szukaj skina"],
+"Без скина":["Без скіна", "No skin", "Bez skina"],
+"Износ":["Знос", "Wear", "Zużycie"],
+"Паттерн (seed)":["Патерн (seed)", "Pattern (seed)", "Wzór (seed)"],
+"Именная бирка":["Іменна бирка", "Name tag", "Plakietka"],
+"до 20 символов":["до 20 символів", "up to 20 characters", "do 20 znaków"],
+"Без бирки":["Без бирки", "No name tag", "Bez plakietki"],
+"Сохранить для":["Зберегти для", "Save for", "Zapisz dla"],
+"Обеих":["Обох", "Both", "Obu"],
+"Сохранить":["Зберегти", "Save", "Zapisz"],
+"Вернуть стандартный нож":["Повернути стандартний ніж", "Back to default knife", "Przywróć domyślny nóż"],
+"Вернуть стандартные перчатки":["Повернути стандартні рукавиці", "Back to default gloves", "Przywróć domyślne rękawice"],
+"Убрать скин":["Прибрати скін", "Remove skin", "Usuń skin"],
+"Перчатки сохранены":["Рукавиці збережено", "Gloves saved", "Rękawice zapisane"],
+"Нож сохранён":["Ніж збережено", "Knife saved", "Nóż zapisany"],
+"Скин сохранён":["Скін збережено", "Skin saved", "Skin zapisany"],
+"Скин убран":["Скін прибрано", "Skin removed", "Skin usunięty"],
+"Ширвжиток":["Ширвжиток", "Consumer grade", "Klasa konsumencka"],
+"Промисловий":["Промисловий", "Industrial grade", "Klasa przemysłowa"],
+"Армійський":["Армійський", "Mil-spec", "Klasa wojskowa"],
+"Заборонений":["Заборонений", "Restricted", "Z ograniczeniami"],
+"Засекречений":["Засекречений", "Classified", "Tajne"],
+"Таємний":["Таємний", "Covert", "Ukryte"],
+"Контрабанда":["Контрабанда", "Contraband", "Kontrabanda"],
+"Скопировать на CT":["Скопіювати на CT", "Copy to CT", "Kopiuj na CT"],
+"Заменит скины команды CT":["Замінить скіни команди CT", "Replaces the CT team's skins", "Zastąpi skiny drużyny CT"],
+"Скины скопированы на CT":["Скіни скопійовано на CT", "Skins copied to CT", "Skiny skopiowane na CT"],
+"Агент для CT":["Агент для CT", "Agent for CT", "Agent dla CT"],
+"Набор музыки для CT":["Набір музики для CT", "Music kit for CT", "Zestaw muzyki dla CT"],
+"Значок для CT":["Значок для CT", "Pin for CT", "Odznaka dla CT"],
+"Нож для CT":["Ніж для CT", "Knife for CT", "Nóż dla CT"],
+"Перчатки для CT":["Рукавиці для CT", "Gloves for CT", "Rękawice dla CT"],
+"Скопировать на T":["Скопіювати на T", "Copy to T", "Kopiuj na T"],
+"Заменит скины команды T":["Замінить скіни команди T", "Replaces the T team's skins", "Zastąpi skiny drużyny T"],
+"Скины скопированы на T":["Скіни скопійовано на T", "Skins copied to T", "Skiny skopiowane na T"],
+"Агент для T":["Агент для T", "Agent for T", "Agent dla T"],
+"Набор музыки для T":["Набір музики для T", "Music kit for T", "Zestaw muzyki dla T"],
+"Значок для T":["Значок для T", "Pin for T", "Odznaka dla T"],
+"Нож для T":["Ніж для T", "Knife for T", "Nóż dla T"],
+"Перчатки для T":["Рукавиці для T", "Gloves for T", "Rękawice dla T"],
 "Проверка соединения":["Перевірка з’єднання","Connection check","Sprawdzanie połączenia"],
 "Защита от DDoS проверяет ваш браузер. Это займёт пару секунд.":["Захист від DDoS перевіряє ваш браузер. Це займе кілька секунд.","DDoS protection is checking your browser. This takes a few seconds.","Ochrona DDoS sprawdza Twoją przeglądarkę. To potrwa kilka sekund."],
 "Повторить":["Повторити","Retry","Spróbuj ponownie"],"ID проверки:":["ID перевірки:","Check ID:","ID sprawdzenia:"],
