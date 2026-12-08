@@ -17,7 +17,7 @@ node server.js        → http://localhost:3000
 | `STEAM_API_KEY` | ключ https://steamcommunity.com/dev/apikey |
 | `SESSION_SECRET` | любая длинная случайная строка |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | база MariaDB игрового сервера (`csblaze`) — для скинченджера |
-| `RCON_HOST`, `RCON_PORT`, `RCON_PASSWORD` | RCON игрового сервера — чтобы скины применялись сразу (необязательно) |
+| `RCON_HOST`, `RCON_PORT`, `RCON_PASSWORD` | RCON игрового сервера — чтобы скины применялись сразу (необязательно). CS2 слушает RCON на основном адресе, а не на 127.0.0.1: даже на том же VDS указывайте `RCON_HOST=45.139.84.23` |
 
 ## Скинченджер
 
